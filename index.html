@@ -5,8 +5,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Physiology Practical Revision - Part 2</title>
-    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Poppins:wght@500;700;800;900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css?v=1">
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Poppins:wght@500;700;800;900&family=Cairo:wght@600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css?v=2">
 </head>
 
 <body>
@@ -39,7 +39,7 @@
                 <div class="progress-outer">
                     <div id="bar" class="progress-inner"><span class="progress-shine"></span></div>
                 </div>
-                <button type="button" id="mode-btn" class="icon-round-btn" onclick="toggleMode()" title="Essay / MCQ">
+                <button type="button" id="mode-btn" class="icon-round-btn mode-btn-on" onclick="toggleMode()" title="Essay / MCQ">
                     <svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5s5 2.24 5 5s-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3s3-1.34 3-3s-1.34-3-3-3z"/></svg>
                 </button>
             </header>
@@ -96,15 +96,15 @@
             </footer>
         </div>
 
-        <!-- ================= NUMBERS ================= -->
-        <div id="numbers-screen" class="screen">
+        <!-- ================= ZAYTOUNA ================= -->
+        <div id="zaytouna-screen" class="screen">
             <header class="quiz-topbar">
-                <button type="button" class="icon-round-btn" onclick="goHome()" title="Exit">
+                <button type="button" class="icon-round-btn" onclick="closeZaytouna()" title="Close">
                     <svg viewBox="0 0 24 24"><path fill="currentColor" d="M19 6.41L17.59 5L12 10.59L6.41 5L5 6.41L10.59 12L5 17.59L6.41 19L12 13.41L17.59 19L19 17.59L13.41 12z"/></svg>
                 </button>
-                <h2 class="numbers-title">الزيتونة · كل الأرقام</h2>
+                <h2 class="numbers-title">الزيتونة</h2>
             </header>
-            <div class="quiz-scroll-body" id="numbers-body"></div>
+            <div class="quiz-scroll-body" id="zaytouna-body"></div>
         </div>
 
         <!-- ================= DONE ================= -->
@@ -121,8 +121,10 @@
         </div>
     </div>
 
-    <script src="data.js?v=1"></script>
-    <script src="app.js?v=1"></script>
+    <button type="button" id="zaytouna-btn" onclick="openZaytouna()" title="الزيتونة"><svg viewBox="0 0 24 24" width="16" height="16" style="flex:0 0 auto"><path fill="currentColor" d="M17 3c-6 0-11 4-11 10 0 1.6.4 3 1 4.3C4.8 18.4 3 20.7 3 20.7l1.4 1.3S6.2 19.6 8.3 18.4c1.3.7 2.9 1.1 4.7 1.1 6 0 8-5.5 8-11V3h-4z"/></svg><span>الزيتونة</span></button>
+
+    <script src="data.js?v=2"></script>
+    <script src="app.js?v=2"></script>
 </body>
 
 </html>

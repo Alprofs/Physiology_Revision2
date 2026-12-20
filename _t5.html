@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" id="html-root">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Physiology Practical Revision - Part 2</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Poppins:wght@500;700;800;900&family=Cairo:wght@600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css?v=2">
+</head>
+
+<body>
+    <div id="app-container">
+
+        <!-- ================= HOME ================= -->
+        <div id="home-screen" class="screen active">
+            <header class="top-nav-bar">
+                <span class="sheet-pill">Practical Revision · Part 2</span>
+                <h1 class="brand-title">Physiology</h1>
+                <p class="brand-subtitle">CVS · Pulmonary · Renal · Temperature</p>
+            </header>
+
+            <main class="modes-grid" id="sections-grid"></main>
+
+            <footer id="home-footer">
+                <p class="created-by">DEVELOPED BY</p>
+                <div class="author-wrapper">
+                    <span class="author-name" onclick="triggerCamouflageFlash()">𝓐𝓱𝓶𝓮𝓭 𝓜𝓸𝓼𝓽𝓪𝓯𝓪</span>
+                </div>
+            </footer>
+        </div>
+
+        <!-- ================= QUIZ ================= -->
+        <div id="quiz-screen" class="screen">
+            <header class="quiz-topbar">
+                <button type="button" class="icon-round-btn" onclick="goHome()" title="Exit">
+                    <svg viewBox="0 0 24 24"><path fill="currentColor" d="M19 6.41L17.59 5L12 10.59L6.41 5L5 6.41L10.59 12L5 17.59L6.41 19L12 13.41L17.59 19L19 17.59L13.41 12z"/></svg>
+                </button>
+                <div class="progress-outer">
+                    <div id="bar" class="progress-inner"><span class="progress-shine"></span></div>
+                </div>
+                <button type="button" id="mode-btn" class="icon-round-btn mode-btn-on" onclick="toggleMode()" title="Essay / MCQ">
+                    <svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5s5 2.24 5 5s-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3s3-1.34 3-3s-1.34-3-3-3z"/></svg>
+                </button>
+            </header>
+
+            <div class="quiz-scroll-body" id="quiz-body">
+                <div class="meta-strip">
+                    <span id="sec-info" class="round-badge">ECG</span>
+                    <span id="counter" class="counter-badge">1 / 1</span>
+                    <span id="mode-badge" class="mode-state-badge">Essay</span>
+                </div>
+
+                <div class="question-container">
+                    <div id="q-img-wrapper" class="q-img-box" style="display:none;">
+                        <div id="img-loader" class="img-skeleton"><div class="spinner"></div><span>Loading image...</span></div>
+                        <img id="q-img" class="quiz-img" src="" alt="Sheet figure" style="display:none;">
+                    </div>
+                    <div id="q-txt" class="question-text">...</div>
+                </div>
+
+                <!-- Essay mode -->
+                <div id="essay-box">
+                    <textarea id="essay-input" class="essay-input" placeholder="Type your answer here, or think it through first..."></textarea>
+                    <button type="button" class="duo-btn duo-btn-primary reveal-btn" onclick="revealAnswer()" id="reveal-btn">
+                        <svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5s5 2.24 5 5s-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3s3-1.34 3-3s-1.34-3-3-3z"/></svg>
+                        <span>Show the answer</span>
+                    </button>
+                </div>
+
+                <div id="answer-card" class="curtain-container answer-card" style="display:none;">
+                    <div class="answer-inner">
+                        <div class="answer-chip">Answer</div>
+                        <div id="answer-text" class="answer-text"></div>
+                        <div id="answer-note" class="answer-note" style="display:none;"></div>
+                        <div class="grade-row">
+                            <button type="button" class="grade-btn grade-good" onclick="grade(true)">✓ I knew it</button>
+                            <button type="button" class="grade-btn grade-bad" onclick="grade(false)">✗ Review again</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- MCQ mode -->
+                <div id="opt-box" class="options-grid" style="display:none;"></div>
+            </div>
+
+            <footer class="quiz-footer">
+                <button type="button" id="prev-btn" class="duo-btn duo-btn-secondary" onclick="goPrev()">
+                    <svg viewBox="0 0 24 24"><path fill="currentColor" d="M15.41 7.41L14 6l-6 6l6 6l1.41-1.41L10.83 12z"/></svg>
+                    <span>Prev</span>
+                </button>
+                <button type="button" id="next-btn" class="duo-btn duo-btn-primary" onclick="goNext()">
+                    <span id="next-label">Next</span>
+                    <svg viewBox="0 0 24 24"><path fill="currentColor" d="M10 6L8.59 7.41L13.17 12l-4.58 4.59L10 18l6-6z"/></svg>
+                </button>
+            </footer>
+        </div>
+
+        <!-- ================= ZAYTOUNA ================= -->
+        <div id="zaytouna-screen" class="screen">
+            <header class="quiz-topbar">
+                <button type="button" class="icon-round-btn" onclick="closeZaytouna()" title="Close">
+                    <svg viewBox="0 0 24 24"><path fill="currentColor" d="M19 6.41L17.59 5L12 10.59L6.41 5L5 6.41L10.59 12L5 17.59L6.41 19L12 13.41L17.59 19L19 17.59L13.41 12z"/></svg>
+                </button>
+                <h2 class="numbers-title">🫒 الزيتونة</h2>
+            </header>
+            <div class="quiz-scroll-body" id="zaytouna-body"></div>
+        </div>
+
+        <!-- ================= DONE ================= -->
+        <div id="done-screen" class="screen">
+            <div class="done-box">
+                <div class="done-emoji" id="done-emoji">🎉</div>
+                <h2 id="done-title">Section finished</h2>
+                <p id="done-msg"></p>
+                <div class="done-actions">
+                    <button type="button" class="duo-btn duo-btn-primary" onclick="repeatMistakes()" id="repeat-btn">Review the missed ones</button>
+                    <button type="button" class="duo-btn duo-btn-secondary" onclick="goHome()">Back to sections</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <button type="button" id="zaytouna-btn" onclick="openZaytouna()" title="الزيتونة">🫒 الزيتونة</button>
+
+    <script src="data.js?v=2"></script>
+    <script src="app.js?v=2"></script>
+<script>startSection("pulmonary");toggleMode();idx=13;sub=0;renderQuestion();</script>
+</body>
+
+</html>
