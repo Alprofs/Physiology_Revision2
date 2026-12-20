@@ -265,7 +265,7 @@ body {
     width: 100%;
     max-width: 720px;
     margin: 0 auto;
-    padding: 16px 20px 10px 20px;
+    padding: 16px 20px 4px 20px;
     display: flex;
     align-items: center;
     gap: 14px;
@@ -346,6 +346,9 @@ body {
     display: flex;
     align-items: center;
     justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px 10px;
+    margin-top: 4px;
     margin-bottom: 14px;
 }
 
@@ -354,16 +357,29 @@ body {
     font-weight: 800;
     padding: 5px 12px;
     border-radius: 12px;
+    white-space: nowrap;
+    flex: 0 0 auto;
 }
 
 .round-badge {
     background: #EAF8FF;
     color: var(--duo-blue-dark);
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
 
+/* question counter: kept clear of the progress bar, high contrast so it stays readable */
 .counter-badge {
-    background: #FFF8E5;
-    color: var(--duo-yellow-dark);
+    background: #FFF3C4;
+    color: #6B4E00;
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: 0.6px;
+    font-variant-numeric: tabular-nums;
+    padding: 6px 14px;
+    border: 2px solid #F5DE8A;
+    border-radius: 14px;
 }
 
 .mode-state-badge {
