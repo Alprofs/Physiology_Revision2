@@ -16,7 +16,8 @@ const SECTIONS = [
      "S-T segment",
      "QRS complex"
     ],
-    "from": "ECG"
+    "from": "ECG",
+    "tar": "الفترة الأولى اسمها ________"
    },
    {
     "q": "The P-R interval is the period from ________",
@@ -27,7 +28,8 @@ const SECTIONS = [
      "The beginning of the T wave",
      "The end of the QRS complex"
     ],
-    "from": "ECG"
+    "from": "ECG",
+    "tar": "فترة الـ P-R هي المدة من ________"
    },
    {
     "q": "The P-R interval ends at ________",
@@ -38,7 +40,8 @@ const SECTIONS = [
      "The beginning of the T wave",
      "The end of the P wave"
     ],
-    "from": "ECG"
+    "from": "ECG",
+    "tar": "فترة الـ P-R بتنتهي عند ________"
    },
    {
     "q": "The P-R interval represents ________",
@@ -49,7 +52,8 @@ const SECTIONS = [
      "Ventricular excitation and recovery",
      "Complete depolarization of the ventricle"
     ],
-    "from": "ECG"
+    "from": "ECG",
+    "tar": "فترة الـ P-R بتعبّر عن ________"
    },
    {
     "q": "The duration of the P-R interval is ________",
@@ -60,7 +64,8 @@ const SECTIONS = [
      "0.04 - 0.12 second",
      "0.3 - 0.4 second"
     ],
-    "from": "ECG"
+    "from": "ECG",
+    "tar": "مدة فترة الـ P-R هي ________"
    },
    {
     "q": "The P-R interval is prolonged in ________",
@@ -71,7 +76,8 @@ const SECTIONS = [
      "Ventricular hypertrophy",
      "Pericardial effusion"
     ],
-    "from": "ECG"
+    "from": "ECG",
+    "tar": "فترة الـ P-R بتطول في ________"
    },
    {
     "q": "The second interval is called ________",
@@ -82,7 +88,8 @@ const SECTIONS = [
      "S-T segment",
      "QRS complex"
     ],
-    "from": "ECG"
+    "from": "ECG",
+    "tar": "الفترة التانية اسمها ________"
    },
    {
     "q": "The Q-T interval is the period from ________",
@@ -93,7 +100,8 @@ const SECTIONS = [
      "The beginning of the P wave",
      "The end of the QRS complex"
     ],
-    "from": "ECG"
+    "from": "ECG",
+    "tar": "فترة الـ Q-T هي المدة من ________"
    },
    {
     "q": "The Q-T interval ends at ________",
@@ -104,7 +112,8 @@ const SECTIONS = [
      "The end of the S wave",
      "The end of the P wave"
     ],
-    "from": "ECG"
+    "from": "ECG",
+    "tar": "فترة الـ Q-T بتنتهي عند ________"
    },
    {
     "q": "The Q-T interval represents ________",
@@ -115,7 +124,8 @@ const SECTIONS = [
      "Atrial depolarization",
      "Conduction time in the AV node"
     ],
-    "from": "ECG"
+    "from": "ECG",
+    "tar": "فترة الـ Q-T بتعبّر عن ________"
    },
    {
     "q": "The third segment is called ________",
@@ -126,7 +136,8 @@ const SECTIONS = [
      "Q-T interval",
      "QRS complex"
     ],
-    "from": "ECG"
+    "from": "ECG",
+    "tar": "الجزء التالت اسمه ________"
    },
    {
     "q": "The S-T segment is a ________ line",
@@ -137,7 +148,8 @@ const SECTIONS = [
      "Isotonic",
      "Biphasic"
     ],
-    "from": "ECG"
+    "from": "ECG",
+    "tar": "الـ S-T segment عبارة عن خط ________"
    },
    {
     "q": "The S-T segment starts at ________",
@@ -148,7 +160,8 @@ const SECTIONS = [
      "The end of the T wave",
      "The beginning of the Q wave"
     ],
-    "from": "ECG"
+    "from": "ECG",
+    "tar": "الـ S-T segment بيبدأ عند ________"
    },
    {
     "q": "The S-T segment ends at ________",
@@ -159,7 +172,8 @@ const SECTIONS = [
      "The beginning of the P wave",
      "The end of the P-R interval"
     ],
-    "from": "ECG"
+    "from": "ECG",
+    "tar": "الـ S-T segment بينتهي عند ________"
    },
    {
     "q": "The S-T segment represents ________",
@@ -170,7 +184,8 @@ const SECTIONS = [
      "Depolarization of the atria",
      "Conduction through the AV node"
     ],
-    "from": "ECG"
+    "from": "ECG",
+    "tar": "الـ S-T segment بيعبّر عن ________"
    },
    {
     "q": "The S-T segment is raised or depressed in ________",
@@ -181,7 +196,8 @@ const SECTIONS = [
      "Heart block",
      "Valvular stenosis"
     ],
-    "from": "ECG"
+    "from": "ECG",
+    "tar": "الـ S-T segment بيرتفع أو بينخفض في ________"
    },
    {
     "q": "The figure shows ________",
@@ -192,7 +208,8 @@ const SECTIONS = [
      "Measurement of body temperature",
      "Measurement of the respiratory rate"
     ],
-    "from": "Pulse rate"
+    "from": "Pulse rate",
+    "tar": "الشكل اللي فوق بيوضح ________"
    },
    {
     "q": "Pulse rate is defined as ________",
@@ -203,7 +220,8 @@ const SECTIONS = [
      "The volume of blood ejected per beat",
      "The number of respiratory cycles in one minute"
     ],
-    "from": "Pulse rate"
+    "from": "Pulse rate",
+    "tar": "معدل النبض بيتعرّف إنه ________"
    },
    {
     "q": "The normal range of pulse rate in adults is ________",
@@ -214,7 +232,8 @@ const SECTIONS = [
      "70 - 100 beats/minute",
      "100 - 120 beats/minute"
     ],
-    "from": "Pulse rate"
+    "from": "Pulse rate",
+    "tar": "المعدل الطبيعي للنبض في الكبار ________"
    },
    {
     "q": "The normal range of pulse rate in the newborn is ________",
@@ -225,7 +244,8 @@ const SECTIONS = [
      "80 - 120 beats/minute",
      "120 - 200 beats/minute"
     ],
-    "from": "Pulse rate"
+    "from": "Pulse rate",
+    "tar": "المعدل الطبيعي للنبض في المولود ________"
    },
    {
     "q": "Abnormal heart rhythm is called ________",
@@ -236,7 +256,8 @@ const SECTIONS = [
      "Bradycardia",
      "Dyspnea"
     ],
-    "from": "Pulse rate"
+    "from": "Pulse rate",
+    "tar": "عدم انتظام ضربات القلب اسمه ________"
    },
    {
     "q": "If the heart rate is above 100 beats/min it is called ________",
@@ -247,7 +268,8 @@ const SECTIONS = [
      "Arrhythmia",
      "Hypertension"
     ],
-    "from": "Pulse rate"
+    "from": "Pulse rate",
+    "tar": "لو معدل القلب أعلى من 100 ضربة/دقيقة اسمه ________"
    },
    {
     "q": "Tachycardia is caused by ________",
@@ -266,7 +288,8 @@ const SECTIONS = [
      "Carotid sinus massage"
     ],
     "topic": "a cause of tachycardia",
-    "from": "Pulse rate"
+    "from": "Pulse rate",
+    "tar": "التاكيكارديا بتحصل بسبب ________"
    },
    {
     "q": "A heart rate below 60 beats/min is called ________",
@@ -277,7 +300,8 @@ const SECTIONS = [
      "Arrhythmia",
      "Hypotension"
     ],
-    "from": "Pulse rate"
+    "from": "Pulse rate",
+    "tar": "معدل القلب أقل من 60 ضربة/دقيقة اسمه ________"
    },
    {
     "q": "Bradycardia could be caused by ________",
@@ -295,7 +319,8 @@ const SECTIONS = [
      "Exercise"
     ],
     "topic": "a cause of bradycardia",
-    "from": "Pulse rate"
+    "from": "Pulse rate",
+    "tar": "البراديكارديا ممكن تحصل بسبب ________"
    },
    {
     "q": "The pulse rate may be affected by the following factors: ________",
@@ -320,7 +345,8 @@ const SECTIONS = [
      "Residual volume"
     ],
     "topic": "a factor that affects the pulse rate",
-    "from": "Pulse rate"
+    "from": "Pulse rate",
+    "tar": "معدل النبض بيتأثر بالعوامل دي: ________"
    },
    {
     "q": "The site of pulse measurement shown in the figure is ________",
@@ -331,7 +357,8 @@ const SECTIONS = [
      "Ulnar artery",
      "Femoral artery"
     ],
-    "from": "Pulse rate"
+    "from": "Pulse rate",
+    "tar": "مكان قياس النبض اللي في الشكل هو ________"
    },
    {
     "q": "The name of the apparatus is ________",
@@ -342,7 +369,8 @@ const SECTIONS = [
      "Spirometer",
      "Thermometer"
     ],
-    "from": "Arterial blood pressure"
+    "from": "Arterial blood pressure",
+    "tar": "اسم الجهاز ________"
    },
    {
     "q": "The name of the second apparatus is ________",
@@ -353,7 +381,8 @@ const SECTIONS = [
      "Spirometer",
      "Thermometer"
     ],
-    "from": "Arterial blood pressure"
+    "from": "Arterial blood pressure",
+    "tar": "اسم الجهاز التاني ________"
    },
    {
     "q": "The apparatus is used to measure ________",
@@ -364,7 +393,8 @@ const SECTIONS = [
      "Intraocular pressure",
      "Pulse rate"
     ],
-    "from": "Arterial blood pressure"
+    "from": "Arterial blood pressure",
+    "tar": "الجهاز بيستخدم في قياس ________"
    },
    {
     "q": "Arterial blood pressure is measured in two values: ________",
@@ -375,7 +405,8 @@ const SECTIONS = [
      "Mean arterial pressure",
      "Pulse pressure"
     ],
-    "from": "Arterial blood pressure"
+    "from": "Arterial blood pressure",
+    "tar": "ضغط الدم الشرياني بيتقاس بقيمتين: ________"
    },
    {
     "q": "The second value of arterial blood pressure is ________",
@@ -386,7 +417,8 @@ const SECTIONS = [
      "Mean arterial pressure",
      "Pulse pressure"
     ],
-    "from": "Arterial blood pressure"
+    "from": "Arterial blood pressure",
+    "tar": "القيمة التانية لضغط الدم الشرياني هي ________"
    },
    {
     "q": "The indication of this test is ________",
@@ -397,7 +429,8 @@ const SECTIONS = [
      "To diagnose arrhythmia",
      "To diagnose anemia"
     ],
-    "from": "Arterial blood pressure"
+    "from": "Arterial blood pressure",
+    "tar": "دواعي استخدام الاختبار ده ________"
    },
    {
     "q": "The other indication of this test is ________",
@@ -408,7 +441,8 @@ const SECTIONS = [
      "To measure the heart rate",
      "To assess renal function"
     ],
-    "from": "Arterial blood pressure"
+    "from": "Arterial blood pressure",
+    "tar": "داعي تاني للاختبار ________"
    },
    {
     "q": "Normal arterial blood pressure reading in an adult is ________",
@@ -418,7 +452,8 @@ const SECTIONS = [
      "140/90 mm Hg",
      "160/100 mm Hg"
     ],
-    "from": "Arterial blood pressure"
+    "from": "Arterial blood pressure",
+    "tar": "قراءة ضغط الدم الطبيعية في الكبار ________"
    },
    {
     "q": "A reading above 140/90 mm Hg is called ________",
@@ -428,7 +463,8 @@ const SECTIONS = [
      "Normal blood pressure",
      "Hypertensive crisis"
     ],
-    "from": "Arterial blood pressure"
+    "from": "Arterial blood pressure",
+    "tar": "قراءة أعلى من 140/90 مم زئبق بتسمى ________"
    },
    {
     "q": "The sites of blood pressure measurement include ________",
@@ -447,7 +483,8 @@ const SECTIONS = [
      "Pedal vein"
     ],
     "topic": "a site of blood pressure measurement",
-    "from": "Arterial blood pressure"
+    "from": "Arterial blood pressure",
+    "tar": "أماكن قياس ضغط الدم منها ________"
    },
    {
     "q": "The precautions that should be taken before measurement: ________",
@@ -470,7 +507,8 @@ const SECTIONS = [
      "Talk during the measurement"
     ],
     "topic": "a precaution taken before measuring blood pressure",
-    "from": "Arterial blood pressure"
+    "from": "Arterial blood pressure",
+    "tar": "الاحتياطات اللي لازم تتاخد قبل القياس: ________"
    },
    {
     "q": "Normal urine volume is ________",
@@ -480,7 +518,8 @@ const SECTIONS = [
      "2 - 3 liters/24 hours",
      "3 - 4 liters/24 hours"
     ],
-    "from": "Renal function tests"
+    "from": "Renal function tests",
+    "tar": "حجم البول الطبيعي ________"
    },
    {
     "q": "A urine volume below 400 ml/day is called ________",
@@ -490,7 +529,8 @@ const SECTIONS = [
      "Anuria",
      "Nocturia"
     ],
-    "from": "Renal function tests"
+    "from": "Renal function tests",
+    "tar": "حجم بول أقل من 400 مل/يوم اسمه ________"
    },
    {
     "q": "A urine volume above 2.5 liters/day is called ________",
@@ -500,7 +540,8 @@ const SECTIONS = [
      "Anuria",
      "Dysuria"
     ],
-    "from": "Renal function tests"
+    "from": "Renal function tests",
+    "tar": "حجم بول أكتر من 2.5 لتر/يوم اسمه ________"
    },
    {
     "q": "Normal pH of urine is ________",
@@ -510,7 +551,8 @@ const SECTIONS = [
      "7.35 - 7.45",
      "8 - 10"
     ],
-    "from": "Renal function tests"
+    "from": "Renal function tests",
+    "tar": "الـ pH الطبيعي للبول ________"
    },
    {
     "q": "In normal urine, the red blood cell amount is ________",
@@ -520,7 +562,8 @@ const SECTIONS = [
      "5 - 10 per high power field",
      "10 - 20 per high power field"
     ],
-    "from": "Renal function tests"
+    "from": "Renal function tests",
+    "tar": "عدد كريات الدم الحمرا في البول الطبيعي ________"
    },
    {
     "q": "The abnormal contents in urine are ________",
@@ -540,7 +583,8 @@ const SECTIONS = [
      "Epithelial cells"
     ],
     "topic": "an abnormal content of urine",
-    "from": "Renal function tests"
+    "from": "Renal function tests",
+    "tar": "المحتويات غير الطبيعية في البول هي ________"
    },
    {
     "q": "Renal blood flow is measured by determination of ________",
@@ -550,7 +594,8 @@ const SECTIONS = [
      "Creatinine clearance",
      "Urea clearance"
     ],
-    "from": "Renal function tests"
+    "from": "Renal function tests",
+    "tar": "الـ renal blood flow بيتقاس بتحديد ________"
    },
    {
     "q": "Glomerular filtration rate is measured by determination of ________",
@@ -560,7 +605,8 @@ const SECTIONS = [
      "Urea clearance",
      "Glucose clearance"
     ],
-    "from": "Renal function tests"
+    "from": "Renal function tests",
+    "tar": "الـ glomerular filtration rate بيتقاس بتحديد ________"
    },
    {
     "q": "Glomerular filtration rate is defined as ________",
@@ -570,7 +616,8 @@ const SECTIONS = [
      "The volume of blood flowing through the kidney per unit time",
      "The volume of urine excreted per unit time"
     ],
-    "from": "Renal function tests"
+    "from": "Renal function tests",
+    "tar": "الـ glomerular filtration rate بيتعرّف إنه ________"
    },
    {
     "q": "The normal value of glomerular filtration rate is ________",
@@ -580,7 +627,8 @@ const SECTIONS = [
      "180 ml/min or 260 L/day",
      "250 ml/min or 360 L/day"
     ],
-    "from": "Renal function tests"
+    "from": "Renal function tests",
+    "tar": "القيمة الطبيعية للـ glomerular filtration rate ________"
    },
    {
     "q": "Normal blood urea is ________",
@@ -590,7 +638,8 @@ const SECTIONS = [
      "40 - 60 mg/dl",
      "60 - 100 mg/dl"
     ],
-    "from": "Renal function tests"
+    "from": "Renal function tests",
+    "tar": "اليوريا الطبيعية في الدم ________"
    },
    {
     "q": "Blood urea is a poor kidney function test as ________",
@@ -600,7 +649,8 @@ const SECTIONS = [
      "It is secreted by the renal tubules",
      "It is affected by muscle mass"
     ],
-    "from": "Renal function tests"
+    "from": "Renal function tests",
+    "tar": "اليوريا في الدم اختبار ضعيف لوظائف الكلى لأنه ________"
    },
    {
     "q": "A raised creatinine level indicates ________",
@@ -610,7 +660,8 @@ const SECTIONS = [
      "Renal stones",
      "Urinary tract infection"
     ],
-    "from": "Renal function tests"
+    "from": "Renal function tests",
+    "tar": "ارتفاع الكرياتينين بيدل على ________"
    },
    {
     "q": "Renal failure is defined as ________",
@@ -620,7 +671,8 @@ const SECTIONS = [
      "Inflammation of the glomeruli",
      "Progressive loss of liver function"
     ],
-    "from": "Renal function tests"
+    "from": "Renal function tests",
+    "tar": "الفشل الكلوي بيتعرّف إنه ________"
    },
    {
     "q": "Renal failure is characterized by ________",
@@ -630,7 +682,8 @@ const SECTIONS = [
      "Hematuria",
      "Glycosuria"
     ],
-    "from": "Renal function tests"
+    "from": "Renal function tests",
+    "tar": "الفشل الكلوي بيتميز بـ ________"
    },
    {
     "q": "The other characteristic of renal failure is ________",
@@ -640,7 +693,8 @@ const SECTIONS = [
      "Hyperglycemia and ketonuria",
      "Hypertension and bradycardia"
     ],
-    "from": "Renal function tests"
+    "from": "Renal function tests",
+    "tar": "صفة تانية للفشل الكلوي ________"
    },
    {
     "q": "Presence of red blood cells (more than 10/HPF) in urine is called ________",
@@ -651,7 +705,8 @@ const SECTIONS = [
      "Ketonuria",
      "Albuminuria"
     ],
-    "from": "Renal function tests"
+    "from": "Renal function tests",
+    "tar": "وجود كريات دم حمرا (أكتر من 10/HPF) في البول اسمه ________"
    },
    {
     "q": "Hematuria indicates ________",
@@ -662,7 +717,8 @@ const SECTIONS = [
      "Diabetes mellitus",
      "Renal glycosuria"
     ],
-    "from": "Renal function tests"
+    "from": "Renal function tests",
+    "tar": "الدم في البول (hematuria) بيدل على ________"
    },
    {
     "q": "Presence of white blood cells (more than 10/HPF) in urine is called ________",
@@ -673,7 +729,8 @@ const SECTIONS = [
      "Glucosuria",
      "Ketonuria"
     ],
-    "from": "Renal function tests"
+    "from": "Renal function tests",
+    "tar": "وجود كريات دم بيضا (أكتر من 10/HPF) في البول اسمه ________"
    },
    {
     "q": "Pyuria indicates ________",
@@ -684,7 +741,8 @@ const SECTIONS = [
      "Diabetes mellitus",
      "Renal failure"
     ],
-    "from": "Renal function tests"
+    "from": "Renal function tests",
+    "tar": "الصديد في البول (pyuria) بيدل على ________"
    },
    {
     "q": "The figure shows ________",
@@ -695,7 +753,8 @@ const SECTIONS = [
      "Tympanic thermometer",
      "Temporal artery thermometer"
     ],
-    "from": "Body temperature"
+    "from": "Body temperature",
+    "tar": "الشكل اللي فوق بيوضح ________"
    },
    {
     "q": "The thermometer is used to ________",
@@ -706,7 +765,8 @@ const SECTIONS = [
      "Measure pulse rate",
      "Measure respiratory rate"
     ],
-    "from": "Body temperature"
+    "from": "Body temperature",
+    "tar": "الترمومتر بيستخدم في ________"
    },
    {
     "q": "The sites for measurement are ________",
@@ -717,7 +777,8 @@ const SECTIONS = [
      "Rectal, tympanic and temporal",
      "Oral, rectal and tympanic"
     ],
-    "from": "Body temperature"
+    "from": "Body temperature",
+    "tar": "أماكن القياس هي ________"
    },
    {
     "q": "The normal value ranges from ________",
@@ -728,7 +789,8 @@ const SECTIONS = [
      "37.5 - 38.5 °C",
      "38 - 39 °C"
     ],
-    "from": "Body temperature"
+    "from": "Body temperature",
+    "tar": "القيمة الطبيعية بتتراوح من ________"
    },
    {
     "q": "Other types of thermometers include ________",
@@ -746,7 +808,8 @@ const SECTIONS = [
      "Electrocardiograph"
     ],
     "topic": "a type of thermometer",
-    "from": "Body temperature"
+    "from": "Body temperature",
+    "tar": "أنواع تانية من الترمومترات منها ________"
    },
    {
     "q": "Causes of a false low oral reading: ________",
@@ -764,7 +827,8 @@ const SECTIONS = [
      "Diarrhea"
     ],
     "topic": "a cause of a false low oral reading",
-    "from": "Body temperature"
+    "from": "Body temperature",
+    "tar": "أسباب القراءة الفموية المنخفضة الغلط: ________"
    },
    {
     "q": "Causes of a false high oral reading: ________",
@@ -781,7 +845,8 @@ const SECTIONS = [
      "Colostomy"
     ],
     "topic": "a cause of a false high oral reading",
-    "from": "Body temperature"
+    "from": "Body temperature",
+    "tar": "أسباب القراءة الفموية المرتفعة الغلط: ________"
    },
    {
     "q": "When you don't take oral temperature: ________",
@@ -804,7 +869,8 @@ const SECTIONS = [
      "Diarrhea or constipation"
     ],
     "topic": "a condition in which you don't take the oral temperature",
-    "from": "Body temperature"
+    "from": "Body temperature",
+    "tar": "إمتى متاخدش درجة الحرارة من الفم: ________"
    }
   ]
  },
@@ -823,7 +889,8 @@ const SECTIONS = [
      "Electrocardiograph",
      "Spirogram",
      "Sphygmomanometer"
-    ]
+    ],
+    "tar": "الرسم اللي فوق بيمثّل ________"
    },
    {
     "q": "An electrocardiogram is defined as ________",
@@ -833,7 +900,8 @@ const SECTIONS = [
      "A record of the arterial blood pressure during the cardiac cycle",
      "A record of the volume of air inspired and expired",
      "A record of the electrical activity of the skeletal muscle"
-    ]
+    ],
+    "tar": "الـ electrocardiogram بيتعرّف إنه ________"
    },
    {
     "q": "The name of the apparatus used to record the ECG is ________",
@@ -843,7 +911,8 @@ const SECTIONS = [
      "Electrocardiogram",
      "Spirometer",
      "Stethoscope"
-    ]
+    ],
+    "tar": "اسم الجهاز اللي بيسجل الـ ECG ________"
    },
    {
     "q": "The waves that are directed upward are ________",
@@ -853,7 +922,8 @@ const SECTIONS = [
      "P, Q and R",
      "Q, R and S",
      "Q, S and T"
-    ]
+    ],
+    "tar": "الموجات اللي بتتجه لفوق هي ________"
    },
    {
     "q": "The waves that are directed downward are ________",
@@ -863,7 +933,8 @@ const SECTIONS = [
      "P and T",
      "P, Q and S",
      "R and T"
-    ]
+    ],
+    "tar": "الموجات اللي بتتجه لتحت هي ________"
    },
    {
     "q": "The indications of the ECG include ________",
@@ -883,7 +954,8 @@ const SECTIONS = [
      "To assess the residual volume",
      "To diagnose urinary tract infection"
     ],
-    "topic": "an indication of the ECG"
+    "topic": "an indication of the ECG",
+    "tar": "دواعي عمل الـ ECG منها ________"
    },
    {
     "q": "The blue arrow points to ________",
@@ -893,7 +965,8 @@ const SECTIONS = [
      "T wave",
      "QRS complex",
      "S-T segment"
-    ]
+    ],
+    "tar": "السهم الأزرق بيشاور على ________"
    },
    {
     "q": "The P wave is caused by ________",
@@ -903,7 +976,8 @@ const SECTIONS = [
      "Ventricular depolarization",
      "Ventricular repolarization",
      "Atrial repolarization"
-    ]
+    ],
+    "tar": "موجة P بتحصل بسبب ________"
    },
    {
     "q": "The P wave is a guide to ________",
@@ -913,7 +987,8 @@ const SECTIONS = [
      "The functional activity of the ventricular muscle",
      "Conduction time in the AV node",
      "The duration of ventricular systole"
-    ]
+    ],
+    "tar": "موجة P بتدل على ________"
    },
    {
     "q": "The green arrow points to ________",
@@ -923,7 +998,8 @@ const SECTIONS = [
      "P wave",
      "QRS complex",
      "P-R interval"
-    ]
+    ],
+    "tar": "السهم الأخضر بيشاور على ________"
    },
    {
     "q": "The T wave is caused by ________",
@@ -933,7 +1009,8 @@ const SECTIONS = [
      "Ventricular depolarization",
      "Atrial depolarization",
      "Atrial repolarization"
-    ]
+    ],
+    "tar": "موجة T بتحصل بسبب ________"
    },
    {
     "q": "The red line represents ________",
@@ -943,7 +1020,8 @@ const SECTIONS = [
      "P wave",
      "T wave",
      "S-T segment"
-    ]
+    ],
+    "tar": "الخط الأحمر بيمثّل ________"
    },
    {
     "q": "The QRS complex is caused by ________",
@@ -953,7 +1031,8 @@ const SECTIONS = [
      "Ventricular repolarization",
      "Atrial depolarization",
      "Conduction through the AV node"
-    ]
+    ],
+    "tar": "الـ QRS complex بتحصل بسبب ________"
    },
    {
     "q": "The Q wave is caused by ________",
@@ -963,7 +1042,8 @@ const SECTIONS = [
      "Depolarization of the apex and lateral wall",
      "Depolarization of the base of the left ventricle",
      "Repolarization of the interventricular septum"
-    ]
+    ],
+    "tar": "موجة Q بتحصل بسبب ________"
    },
    {
     "q": "The R wave is caused by ________",
@@ -973,7 +1053,8 @@ const SECTIONS = [
      "Depolarization of the interventricular septum",
      "Depolarization of the remaining base of the left ventricle",
      "Repolarization of the ventricular apex"
-    ]
+    ],
+    "tar": "موجة R بتحصل بسبب ________"
    },
    {
     "q": "The S wave is caused by ________",
@@ -983,7 +1064,8 @@ const SECTIONS = [
      "Depolarization of the interventricular septum",
      "Depolarization of the apex and lateral wall",
      "Repolarization of the ventricular base"
-    ]
+    ],
+    "tar": "موجة S بتحصل بسبب ________"
    },
    {
     "q": "The first interval is called ________",
@@ -993,7 +1075,8 @@ const SECTIONS = [
      "Q-T interval",
      "S-T segment",
      "QRS complex"
-    ]
+    ],
+    "tar": "الفترة الأولى اسمها ________"
    },
    {
     "q": "The P-R interval is the period from ________",
@@ -1003,7 +1086,8 @@ const SECTIONS = [
      "The end of the P wave",
      "The beginning of the T wave",
      "The end of the QRS complex"
-    ]
+    ],
+    "tar": "فترة الـ P-R هي المدة من ________"
    },
    {
     "q": "The P-R interval ends at ________",
@@ -1013,7 +1097,8 @@ const SECTIONS = [
      "The end of the T wave",
      "The beginning of the T wave",
      "The end of the P wave"
-    ]
+    ],
+    "tar": "فترة الـ P-R بتنتهي عند ________"
    },
    {
     "q": "The P-R interval represents ________",
@@ -1023,7 +1108,8 @@ const SECTIONS = [
      "Conduction time in the bundle of His",
      "Ventricular excitation and recovery",
      "Complete depolarization of the ventricle"
-    ]
+    ],
+    "tar": "فترة الـ P-R بتعبّر عن ________"
    },
    {
     "q": "The duration of the P-R interval is ________",
@@ -1033,7 +1119,8 @@ const SECTIONS = [
      "0.2 - 0.3 second",
      "0.04 - 0.12 second",
      "0.3 - 0.4 second"
-    ]
+    ],
+    "tar": "مدة فترة الـ P-R هي ________"
    },
    {
     "q": "The P-R interval is prolonged in ________",
@@ -1043,7 +1130,8 @@ const SECTIONS = [
      "Myocardial injury",
      "Ventricular hypertrophy",
      "Pericardial effusion"
-    ]
+    ],
+    "tar": "فترة الـ P-R بتطول في ________"
    },
    {
     "q": "The second interval is called ________",
@@ -1053,7 +1141,8 @@ const SECTIONS = [
      "P-R interval",
      "S-T segment",
      "QRS complex"
-    ]
+    ],
+    "tar": "الفترة التانية اسمها ________"
    },
    {
     "q": "The Q-T interval is the period from ________",
@@ -1063,7 +1152,8 @@ const SECTIONS = [
      "The end of the P wave",
      "The beginning of the P wave",
      "The end of the QRS complex"
-    ]
+    ],
+    "tar": "فترة الـ Q-T هي المدة من ________"
    },
    {
     "q": "The Q-T interval ends at ________",
@@ -1073,7 +1163,8 @@ const SECTIONS = [
      "The beginning of the T wave",
      "The end of the S wave",
      "The end of the P wave"
-    ]
+    ],
+    "tar": "فترة الـ Q-T بتنتهي عند ________"
    },
    {
     "q": "The Q-T interval represents ________",
@@ -1083,7 +1174,8 @@ const SECTIONS = [
      "Ventricular depolarization only",
      "Atrial depolarization",
      "Conduction time in the AV node"
-    ]
+    ],
+    "tar": "فترة الـ Q-T بتعبّر عن ________"
    },
    {
     "q": "The third segment is called ________",
@@ -1093,7 +1185,8 @@ const SECTIONS = [
      "P-R interval",
      "Q-T interval",
      "QRS complex"
-    ]
+    ],
+    "tar": "الجزء التالت اسمه ________"
    },
    {
     "q": "The S-T segment is a ________ line",
@@ -1103,7 +1196,8 @@ const SECTIONS = [
      "Isometric",
      "Isotonic",
      "Biphasic"
-    ]
+    ],
+    "tar": "الـ S-T segment عبارة عن خط ________"
    },
    {
     "q": "The S-T segment starts at ________",
@@ -1113,7 +1207,8 @@ const SECTIONS = [
      "The beginning of the S wave",
      "The end of the T wave",
      "The beginning of the Q wave"
-    ]
+    ],
+    "tar": "الـ S-T segment بيبدأ عند ________"
    },
    {
     "q": "The S-T segment ends at ________",
@@ -1123,7 +1218,8 @@ const SECTIONS = [
      "The end of the T wave",
      "The beginning of the P wave",
      "The end of the P-R interval"
-    ]
+    ],
+    "tar": "الـ S-T segment بينتهي عند ________"
    },
    {
     "q": "The S-T segment represents ________",
@@ -1133,7 +1229,8 @@ const SECTIONS = [
      "Complete repolarization of the ventricle",
      "Depolarization of the atria",
      "Conduction through the AV node"
-    ]
+    ],
+    "tar": "الـ S-T segment بيعبّر عن ________"
    },
    {
     "q": "The S-T segment is raised or depressed in ________",
@@ -1143,7 +1240,8 @@ const SECTIONS = [
      "Pericardial effusion",
      "Heart block",
      "Valvular stenosis"
-    ]
+    ],
+    "tar": "الـ S-T segment بيرتفع أو بينخفض في ________"
    },
    {
     "q": "The picture shows ________",
@@ -1153,7 +1251,8 @@ const SECTIONS = [
      "Unipolar (augmented) limb leads",
      "Chest (precordial) leads",
      "The cardiac axis"
-    ]
+    ],
+    "tar": "الصورة بتوضح ________"
    },
    {
     "q": "Lead I is from ________",
@@ -1163,7 +1262,8 @@ const SECTIONS = [
      "The left arm",
      "The left leg",
      "The right leg"
-    ]
+    ],
+    "tar": "الترسيلة I بتبدأ من ________"
    },
    {
     "q": "Lead I goes to ________",
@@ -1173,7 +1273,8 @@ const SECTIONS = [
      "The right arm",
      "The left leg",
      "The right leg"
-    ]
+    ],
+    "tar": "الترسيلة I بتروح إلى ________"
    },
    {
     "q": "Lead II is from ________",
@@ -1183,7 +1284,8 @@ const SECTIONS = [
      "The left arm",
      "The left leg",
      "The right leg"
-    ]
+    ],
+    "tar": "الترسيلة II بتبدأ من ________"
    },
    {
     "q": "Lead II goes to ________",
@@ -1193,7 +1295,8 @@ const SECTIONS = [
      "The right arm",
      "The left arm",
      "The right leg"
-    ]
+    ],
+    "tar": "الترسيلة II بتروح إلى ________"
    },
    {
     "q": "Lead III is from ________",
@@ -1203,7 +1306,8 @@ const SECTIONS = [
      "The right arm",
      "The left leg",
      "The right leg"
-    ]
+    ],
+    "tar": "الترسيلة III بتبدأ من ________"
    },
    {
     "q": "Lead III goes to ________",
@@ -1213,7 +1317,8 @@ const SECTIONS = [
      "The right arm",
      "The left arm",
      "The right leg"
-    ]
+    ],
+    "tar": "الترسيلة III بتروح إلى ________"
    },
    {
     "q": "The picture shows ________",
@@ -1223,7 +1328,8 @@ const SECTIONS = [
      "Bipolar electrocardiogram leads",
      "Chest (precordial) leads",
      "The cardiac cycle"
-    ]
+    ],
+    "tar": "الصورة بتوضح ________"
    },
    {
     "q": "aVR is ________",
@@ -1233,7 +1339,8 @@ const SECTIONS = [
      "Augmented voltage left",
      "Augmented voltage foot",
      "Augmented voltage apex"
-    ]
+    ],
+    "tar": "aVR معناها ________"
    },
    {
     "q": "aVL is ________",
@@ -1243,7 +1350,8 @@ const SECTIONS = [
      "Augmented voltage right",
      "Augmented voltage foot",
      "Augmented voltage apex"
-    ]
+    ],
+    "tar": "aVL معناها ________"
    },
    {
     "q": "aVF is ________",
@@ -1253,7 +1361,8 @@ const SECTIONS = [
      "Augmented voltage right",
      "Augmented voltage left",
      "Augmented voltage apex"
-    ]
+    ],
+    "tar": "aVF معناها ________"
    }
   ]
  },
@@ -1272,7 +1381,8 @@ const SECTIONS = [
      "Measurement of arterial blood pressure",
      "Measurement of body temperature",
      "Measurement of the respiratory rate"
-    ]
+    ],
+    "tar": "الشكل اللي فوق بيوضح ________"
    },
    {
     "q": "Pulse rate is defined as ________",
@@ -1282,7 +1392,8 @@ const SECTIONS = [
      "The number of heart beats in 30 seconds",
      "The volume of blood ejected per beat",
      "The number of respiratory cycles in one minute"
-    ]
+    ],
+    "tar": "معدل النبض بيتعرّف إنه ________"
    },
    {
     "q": "The normal range of pulse rate in adults is ________",
@@ -1292,7 +1403,8 @@ const SECTIONS = [
      "40 - 60 beats/minute",
      "70 - 100 beats/minute",
      "100 - 120 beats/minute"
-    ]
+    ],
+    "tar": "المعدل الطبيعي للنبض في الكبار ________"
    },
    {
     "q": "The normal range of pulse rate in the newborn is ________",
@@ -1302,7 +1414,8 @@ const SECTIONS = [
      "60 - 90 beats/minute",
      "80 - 120 beats/minute",
      "120 - 200 beats/minute"
-    ]
+    ],
+    "tar": "المعدل الطبيعي للنبض في المولود ________"
    },
    {
     "q": "Abnormal heart rhythm is called ________",
@@ -1312,7 +1425,8 @@ const SECTIONS = [
      "Tachycardia",
      "Bradycardia",
      "Dyspnea"
-    ]
+    ],
+    "tar": "عدم انتظام ضربات القلب اسمه ________"
    },
    {
     "q": "If the heart rate is above 100 beats/min it is called ________",
@@ -1322,7 +1436,8 @@ const SECTIONS = [
      "Bradycardia",
      "Arrhythmia",
      "Hypertension"
-    ]
+    ],
+    "tar": "لو معدل القلب أعلى من 100 ضربة/دقيقة اسمه ________"
    },
    {
     "q": "Tachycardia is caused by ________",
@@ -1340,7 +1455,8 @@ const SECTIONS = [
      "Increased intracranial pressure",
      "Carotid sinus massage"
     ],
-    "topic": "a cause of tachycardia"
+    "topic": "a cause of tachycardia",
+    "tar": "التاكيكارديا بتحصل بسبب ________"
    },
    {
     "q": "A heart rate below 60 beats/min is called ________",
@@ -1350,7 +1466,8 @@ const SECTIONS = [
      "Tachycardia",
      "Arrhythmia",
      "Hypotension"
-    ]
+    ],
+    "tar": "معدل القلب أقل من 60 ضربة/دقيقة اسمه ________"
    },
    {
     "q": "Bradycardia could be caused by ________",
@@ -1367,7 +1484,8 @@ const SECTIONS = [
      "Anemia",
      "Exercise"
     ],
-    "topic": "a cause of bradycardia"
+    "topic": "a cause of bradycardia",
+    "tar": "البراديكارديا ممكن تحصل بسبب ________"
    },
    {
     "q": "The pulse rate may be affected by the following factors: ________",
@@ -1391,7 +1509,8 @@ const SECTIONS = [
      "Glomerular filtration rate",
      "Residual volume"
     ],
-    "topic": "a factor that affects the pulse rate"
+    "topic": "a factor that affects the pulse rate",
+    "tar": "معدل النبض بيتأثر بالعوامل دي: ________"
    },
    {
     "q": "The site of pulse measurement shown in the figure is ________",
@@ -1401,7 +1520,8 @@ const SECTIONS = [
      "Temporal artery",
      "Facial artery",
      "Brachial artery"
-    ]
+    ],
+    "tar": "مكان قياس النبض اللي في الشكل هو ________"
    },
    {
     "q": "The site of pulse measurement shown in the figure is ________",
@@ -1411,7 +1531,8 @@ const SECTIONS = [
      "Carotid artery",
      "Facial artery",
      "Occipital artery"
-    ]
+    ],
+    "tar": "مكان قياس النبض اللي في الشكل هو ________"
    },
    {
     "q": "The site of pulse measurement shown in the figure is ________",
@@ -1421,7 +1542,8 @@ const SECTIONS = [
      "Radial artery",
      "Femoral artery",
      "Popliteal artery"
-    ]
+    ],
+    "tar": "مكان قياس النبض اللي في الشكل هو ________"
    },
    {
     "q": "The site of pulse measurement shown in the figure is ________",
@@ -1431,7 +1553,8 @@ const SECTIONS = [
      "Brachial artery",
      "Ulnar artery",
      "Femoral artery"
-    ]
+    ],
+    "tar": "مكان قياس النبض اللي في الشكل هو ________"
    },
    {
     "q": "The site of pulse measurement shown in the figure is ________",
@@ -1441,7 +1564,8 @@ const SECTIONS = [
      "Popliteal artery",
      "Dorsalis pedis artery",
      "Radial artery"
-    ]
+    ],
+    "tar": "مكان قياس النبض اللي في الشكل هو ________"
    },
    {
     "q": "The site of pulse measurement shown in the figure is ________",
@@ -1451,7 +1575,8 @@ const SECTIONS = [
      "Femoral artery",
      "Posterior tibial artery",
      "Brachial artery"
-    ]
+    ],
+    "tar": "مكان قياس النبض اللي في الشكل هو ________"
    },
    {
     "q": "The site of pulse measurement shown in the figure is ________",
@@ -1461,7 +1586,8 @@ const SECTIONS = [
      "Posterior tibial artery",
      "Popliteal artery",
      "Femoral artery"
-    ]
+    ],
+    "tar": "مكان قياس النبض اللي في الشكل هو ________"
    },
    {
     "q": "The site of pulse measurement shown in the figure is ________",
@@ -1471,7 +1597,8 @@ const SECTIONS = [
      "Carotid artery",
      "Temporal artery",
      "Radial artery"
-    ]
+    ],
+    "tar": "مكان قياس النبض اللي في الشكل هو ________"
    },
    {
     "q": "List all the sites of pulse measurement: ________",
@@ -1492,7 +1619,8 @@ const SECTIONS = [
      "Axillary artery",
      "Brachial vein"
     ],
-    "topic": "a site of pulse measurement"
+    "topic": "a site of pulse measurement",
+    "tar": "اذكر كل أماكن قياس النبض: ________"
    }
   ]
  },
@@ -1511,7 +1639,8 @@ const SECTIONS = [
      "Aneroid sphygmomanometer",
      "Spirometer",
      "Thermometer"
-    ]
+    ],
+    "tar": "اسم الجهاز ________"
    },
    {
     "q": "The name of the second apparatus is ________",
@@ -1521,7 +1650,8 @@ const SECTIONS = [
      "Sphygmomanometer",
      "Spirometer",
      "Thermometer"
-    ]
+    ],
+    "tar": "اسم الجهاز التاني ________"
    },
    {
     "q": "The apparatus is used to measure ________",
@@ -1531,7 +1661,8 @@ const SECTIONS = [
      "Venous blood pressure",
      "Intraocular pressure",
      "Pulse rate"
-    ]
+    ],
+    "tar": "الجهاز بيستخدم في قياس ________"
    },
    {
     "q": "Arterial blood pressure is measured in two values: ________",
@@ -1541,7 +1672,8 @@ const SECTIONS = [
      "Diastolic blood pressure",
      "Mean arterial pressure",
      "Pulse pressure"
-    ]
+    ],
+    "tar": "ضغط الدم الشرياني بيتقاس بقيمتين: ________"
    },
    {
     "q": "The second value of arterial blood pressure is ________",
@@ -1551,7 +1683,8 @@ const SECTIONS = [
      "Systolic blood pressure",
      "Mean arterial pressure",
      "Pulse pressure"
-    ]
+    ],
+    "tar": "القيمة التانية لضغط الدم الشرياني هي ________"
    },
    {
     "q": "The indication of this test is ________",
@@ -1561,7 +1694,8 @@ const SECTIONS = [
      "To diagnose hypotension",
      "To diagnose arrhythmia",
      "To diagnose anemia"
-    ]
+    ],
+    "tar": "دواعي استخدام الاختبار ده ________"
    },
    {
     "q": "The other indication of this test is ________",
@@ -1571,7 +1705,8 @@ const SECTIONS = [
      "To diagnose hypertension",
      "To measure the heart rate",
      "To assess renal function"
-    ]
+    ],
+    "tar": "داعي تاني للاختبار ________"
    },
    {
     "q": "The name of the method shown in the figure is ________",
@@ -1581,7 +1716,8 @@ const SECTIONS = [
      "Auscultatory method",
      "Oscillometric method",
      "Doppler method"
-    ]
+    ],
+    "tar": "اسم الطريقة اللي في الشكل ________"
    },
    {
     "q": "Disadvantages of the palpatory method: ________",
@@ -1596,7 +1732,8 @@ const SECTIONS = [
      "It cannot be used on the brachial artery",
      "It gives a false low reading of the systolic pressure"
     ],
-    "topic": "a disadvantage of the palpatory method"
+    "topic": "a disadvantage of the palpatory method",
+    "tar": "عيوب الطريقة الجسّية (palpatory): ________"
    },
    {
     "q": "The other method to measure blood pressure is called ________",
@@ -1606,7 +1743,8 @@ const SECTIONS = [
      "Palpatory method",
      "Oscillometric method",
      "Doppler method"
-    ]
+    ],
+    "tar": "الطريقة التانية لقياس ضغط الدم اسمها ________"
    },
    {
     "q": "The name of the method shown in the figure is ________",
@@ -1616,7 +1754,8 @@ const SECTIONS = [
      "Palpatory method",
      "Oscillometric method",
      "Doppler method"
-    ]
+    ],
+    "tar": "اسم الطريقة اللي في الشكل ________"
    },
    {
     "q": "The artery used in the auscultatory method is ________",
@@ -1626,7 +1765,8 @@ const SECTIONS = [
      "Radial artery",
      "Popliteal artery",
      "Femoral artery"
-    ]
+    ],
+    "tar": "الشريان المستخدم في الطريقة السمعية (auscultatory) هو ________"
    },
    {
     "q": "As the cuff is deflated, ________ sounds are heard",
@@ -1636,7 +1776,8 @@ const SECTIONS = [
      "Kussmaul sounds",
      "Bruit sounds",
      "Murmur sounds"
-    ]
+    ],
+    "tar": "مع تفريغ كفّة الضغط، بتتسمع أصوات ________"
    },
    {
     "q": "The first sound represents ________",
@@ -1646,7 +1787,8 @@ const SECTIONS = [
      "Diastolic blood pressure",
      "Mean arterial pressure",
      "Pulse pressure"
-    ]
+    ],
+    "tar": "الصوت الأول بيمثّل ________"
    },
    {
     "q": "The last sound represents ________",
@@ -1656,7 +1798,8 @@ const SECTIONS = [
      "Systolic blood pressure",
      "Mean arterial pressure",
      "Pulse pressure"
-    ]
+    ],
+    "tar": "الصوت الأخير بيمثّل ________"
    },
    {
     "q": "Normal arterial blood pressure reading in an adult is ________",
@@ -1665,7 +1808,8 @@ const SECTIONS = [
      "100/60 mm Hg",
      "140/90 mm Hg",
      "160/100 mm Hg"
-    ]
+    ],
+    "tar": "قراءة ضغط الدم الطبيعية في الكبار ________"
    },
    {
     "q": "A reading above 140/90 mm Hg is called ________",
@@ -1674,7 +1818,8 @@ const SECTIONS = [
      "Hypotension",
      "Normal blood pressure",
      "Hypertensive crisis"
-    ]
+    ],
+    "tar": "قراءة أعلى من 140/90 مم زئبق بتسمى ________"
    },
    {
     "q": "The sites of blood pressure measurement include ________",
@@ -1692,7 +1837,8 @@ const SECTIONS = [
      "Apex of the heart",
      "Pedal vein"
     ],
-    "topic": "a site of blood pressure measurement"
+    "topic": "a site of blood pressure measurement",
+    "tar": "أماكن قياس ضغط الدم منها ________"
    },
    {
     "q": "The precautions that should be taken before measurement: ________",
@@ -1714,7 +1860,8 @@ const SECTIONS = [
      "Let the arm hang down",
      "Talk during the measurement"
     ],
-    "topic": "a precaution taken before measuring blood pressure"
+    "topic": "a precaution taken before measuring blood pressure",
+    "tar": "الاحتياطات اللي لازم تتاخد قبل القياس: ________"
    }
   ]
  },
@@ -1733,7 +1880,8 @@ const SECTIONS = [
      "Spirometer",
      "Electrocardiogram",
      "Sphygmomanometer"
-    ]
+    ],
+    "tar": "المنحنى اللي فوق اسمه ________"
    },
    {
     "q": "The name of the apparatus is ________",
@@ -1743,7 +1891,8 @@ const SECTIONS = [
      "Spirogram",
      "Sphygmomanometer",
      "Stethoscope"
-    ]
+    ],
+    "tar": "اسم الجهاز ________"
    },
    {
     "q": "Volume 1 is called ________",
@@ -1753,7 +1902,8 @@ const SECTIONS = [
      "Inspiratory reserve volume",
      "Expiratory reserve volume",
      "Residual volume"
-    ]
+    ],
+    "tar": "الحجم رقم 1 اسمه ________"
    },
    {
     "q": "Tidal volume is defined as ________",
@@ -1763,7 +1913,8 @@ const SECTIONS = [
      "The maximal volume of air that can be inspired after normal inspiration",
      "The volume of air remaining in the lungs after maximal expiration",
      "The maximal volume that can be expired after a maximal inspiration"
-    ]
+    ],
+    "tar": "الحجم المدّي (tidal volume) بيتعرّف إنه ________"
    },
    {
     "q": "The value of tidal volume is ________",
@@ -1773,7 +1924,8 @@ const SECTIONS = [
      "300 ml",
      "700 ml",
      "1200 ml"
-    ]
+    ],
+    "tar": "قيمة الحجم المدّي ________"
    },
    {
     "q": "Volume 2 is called ________",
@@ -1783,7 +1935,8 @@ const SECTIONS = [
      "Tidal volume",
      "Expiratory reserve volume",
      "Residual volume"
-    ]
+    ],
+    "tar": "الحجم رقم 2 اسمه ________"
    },
    {
     "q": "Inspiratory reserve volume is defined as ________",
@@ -1793,7 +1946,8 @@ const SECTIONS = [
      "The volume of air inspired or expired with each breath during rest",
      "The maximal volume of air that can be expired after normal expiration",
      "The volume of air remaining in the lung after normal expiration"
-    ]
+    ],
+    "tar": "حجم الاحتياط الشهيقي بيتعرّف إنه ________"
    },
    {
     "q": "The value of inspiratory reserve volume is ________",
@@ -1803,7 +1957,8 @@ const SECTIONS = [
      "1500 ml",
      "2200 ml",
      "3500 ml"
-    ]
+    ],
+    "tar": "قيمة حجم الاحتياط الشهيقي ________"
    },
    {
     "q": "Volume 3 is called ________",
@@ -1813,7 +1968,8 @@ const SECTIONS = [
      "Tidal volume",
      "Inspiratory reserve volume",
      "Residual volume"
-    ]
+    ],
+    "tar": "الحجم رقم 3 اسمه ________"
    },
    {
     "q": "Expiratory reserve volume is defined as ________",
@@ -1823,7 +1979,8 @@ const SECTIONS = [
      "The maximal volume of air that can be inspired after normal inspiration",
      "The volume of air inspired or expired with each breath during rest",
      "The volume of air remaining after maximal expiration"
-    ]
+    ],
+    "tar": "حجم الاحتياط الزفيري بيتعرّف إنه ________"
    },
    {
     "q": "The value of expiratory reserve volume is ________",
@@ -1833,7 +1990,8 @@ const SECTIONS = [
      "500 ml",
      "1800 ml",
      "2500 ml"
-    ]
+    ],
+    "tar": "قيمة حجم الاحتياط الزفيري ________"
    },
    {
     "q": "Volume 4 is called ________",
@@ -1843,7 +2001,8 @@ const SECTIONS = [
      "Tidal volume",
      "Inspiratory reserve volume",
      "Vital capacity"
-    ]
+    ],
+    "tar": "الحجم رقم 4 اسمه ________"
    },
    {
     "q": "Residual volume is defined as ________",
@@ -1853,7 +2012,8 @@ const SECTIONS = [
      "The volume of air remaining in the lung after normal expiration",
      "The maximal volume that can be expired after a maximal inspiration",
      "The volume of air inspired with each breath during rest"
-    ]
+    ],
+    "tar": "الحجم المتبقي (residual volume) بيتعرّف إنه ________"
    },
    {
     "q": "The significance of residual volume: ________",
@@ -1869,7 +2029,8 @@ const SECTIONS = [
      "It is the volume expired after maximal expiration",
      "It is zero in healthy adults"
     ],
-    "topic": "a significance of the residual volume"
+    "topic": "a significance of the residual volume",
+    "tar": "أهمية الحجم المتبقي: ________"
    },
    {
     "q": "Capacity 5 is called ________",
@@ -1879,7 +2040,8 @@ const SECTIONS = [
      "Functional residual capacity",
      "Vital capacity",
      "Total lung capacity"
-    ]
+    ],
+    "tar": "السعة رقم 5 اسمها ________"
    },
    {
     "q": "Inspiratory capacity is defined as ________",
@@ -1889,7 +2051,8 @@ const SECTIONS = [
      "The maximal volume of air that can be expired after normal expiration",
      "The volume of air remaining in the lung after normal expiration",
      "The maximal volume that can be expired after a maximal inspiration"
-    ]
+    ],
+    "tar": "السعة الشهيقية بيتعرّف إنها ________"
    },
    {
     "q": "Inspiratory capacity equals ________",
@@ -1899,7 +2062,8 @@ const SECTIONS = [
      "Expiratory reserve volume + residual volume",
      "Tidal volume + expiratory reserve volume",
      "Inspiratory reserve volume + residual volume"
-    ]
+    ],
+    "tar": "السعة الشهيقية بتساوي ________"
    },
    {
     "q": "The value of inspiratory capacity is ________",
@@ -1909,7 +2073,8 @@ const SECTIONS = [
      "2500 ml",
      "4600 ml",
      "5800 ml"
-    ]
+    ],
+    "tar": "قيمة السعة الشهيقية ________"
    },
    {
     "q": "Capacity 6 is called ________",
@@ -1919,7 +2084,8 @@ const SECTIONS = [
      "Inspiratory capacity",
      "Vital capacity",
      "Total lung capacity"
-    ]
+    ],
+    "tar": "السعة رقم 6 اسمها ________"
    },
    {
     "q": "Functional residual capacity is defined as ________",
@@ -1929,7 +2095,8 @@ const SECTIONS = [
      "The maximal volume of air that can be inspired after normal expiration",
      "The volume of air that remains in the lungs after maximal expiration",
      "The volume of air present in the lung after a maximal inspiration"
-    ]
+    ],
+    "tar": "السعة الوظيفية المتبقية بيتعرّف إنها ________"
    },
    {
     "q": "Functional residual capacity equals ________",
@@ -1939,7 +2106,8 @@ const SECTIONS = [
      "Tidal volume + inspiratory reserve volume",
      "Tidal volume + expiratory reserve volume",
      "Inspiratory reserve volume + residual volume"
-    ]
+    ],
+    "tar": "السعة الوظيفية المتبقية بتساوي ________"
    },
    {
     "q": "The value of functional residual capacity is ________",
@@ -1949,7 +2117,8 @@ const SECTIONS = [
      "1100 ml",
      "3500 ml",
      "4600 ml"
-    ]
+    ],
+    "tar": "قيمة السعة الوظيفية المتبقية ________"
    },
    {
     "q": "Capacity 7 is called ________",
@@ -1959,7 +2128,8 @@ const SECTIONS = [
      "Inspiratory capacity",
      "Functional residual capacity",
      "Total lung capacity"
-    ]
+    ],
+    "tar": "السعة رقم 7 اسمها ________"
    },
    {
     "q": "Vital capacity is defined as ________",
@@ -1969,7 +2139,8 @@ const SECTIONS = [
      "The maximal volume of air that can be inspired after normal expiration",
      "The volume of air remaining in the lung after normal expiration",
      "The volume of air present in the lung after a maximal inspiration"
-    ]
+    ],
+    "tar": "السعة الحيوية (vital capacity) بيتعرّف إنها ________"
    },
    {
     "q": "Vital capacity equals ________",
@@ -1979,7 +2150,8 @@ const SECTIONS = [
      "Tidal volume + inspiratory reserve volume + residual volume",
      "Tidal volume + expiratory reserve volume + residual volume",
      "Inspiratory reserve volume + expiratory reserve volume + residual volume"
-    ]
+    ],
+    "tar": "السعة الحيوية بتساوي ________"
    },
    {
     "q": "The value of vital capacity is ________",
@@ -1989,7 +2161,8 @@ const SECTIONS = [
      "3500 ml",
      "5800 ml",
      "2300 ml"
-    ]
+    ],
+    "tar": "قيمة السعة الحيوية ________"
    },
    {
     "q": "The importance of vital capacity is ________",
@@ -1999,7 +2172,8 @@ const SECTIONS = [
      "Index of renal function",
      "Index of myocardial contractility",
      "Index of liver function"
-    ]
+    ],
+    "tar": "أهمية السعة الحيوية ________"
    },
    {
     "q": "Factors affecting vital capacity: ________",
@@ -2018,7 +2192,8 @@ const SECTIONS = [
      "Heart rate at rest",
      "Blood pH"
     ],
-    "topic": "a factor affecting vital capacity"
+    "topic": "a factor affecting vital capacity",
+    "tar": "العوامل اللي بتأثر على السعة الحيوية: ________"
    },
    {
     "q": "Capacity 8 is called ________",
@@ -2028,7 +2203,8 @@ const SECTIONS = [
      "Vital capacity",
      "Functional residual capacity",
      "Inspiratory capacity"
-    ]
+    ],
+    "tar": "السعة رقم 8 اسمها ________"
    },
    {
     "q": "Total lung capacity is defined as ________",
@@ -2038,7 +2214,8 @@ const SECTIONS = [
      "The maximal volume that can be expired after a maximal inspiration",
      "The volume of air remaining in the lung after normal expiration",
      "The maximal volume of air that can be inspired after normal inspiration"
-    ]
+    ],
+    "tar": "السعة الكلية للرئتين بيتعرّف إنها ________"
    },
    {
     "q": "Total lung capacity equals ________",
@@ -2048,7 +2225,8 @@ const SECTIONS = [
      "Tidal volume + inspiratory reserve volume + expiratory reserve volume",
      "Tidal volume + expiratory reserve volume + residual volume",
      "Inspiratory reserve volume + expiratory reserve volume + residual volume"
-    ]
+    ],
+    "tar": "السعة الكلية للرئتين بتساوي ________"
    },
    {
     "q": "The value of total lung capacity is ________",
@@ -2058,7 +2236,8 @@ const SECTIONS = [
      "4600 ml",
      "5000 ml",
      "3500 ml"
-    ]
+    ],
+    "tar": "قيمة السعة الكلية للرئتين ________"
    }
   ]
  },
@@ -2076,7 +2255,8 @@ const SECTIONS = [
      "0.5 - 1 liter/24 hours",
      "2 - 3 liters/24 hours",
      "3 - 4 liters/24 hours"
-    ]
+    ],
+    "tar": "حجم البول الطبيعي ________"
    },
    {
     "q": "A urine volume below 400 ml/day is called ________",
@@ -2085,7 +2265,8 @@ const SECTIONS = [
      "Polyuria",
      "Anuria",
      "Nocturia"
-    ]
+    ],
+    "tar": "حجم بول أقل من 400 مل/يوم اسمه ________"
    },
    {
     "q": "A urine volume above 2.5 liters/day is called ________",
@@ -2094,7 +2275,8 @@ const SECTIONS = [
      "Oliguria",
      "Anuria",
      "Dysuria"
-    ]
+    ],
+    "tar": "حجم بول أكتر من 2.5 لتر/يوم اسمه ________"
    },
    {
     "q": "Normal pH of urine is ________",
@@ -2103,7 +2285,8 @@ const SECTIONS = [
      "1 - 3",
      "7.35 - 7.45",
      "8 - 10"
-    ]
+    ],
+    "tar": "الـ pH الطبيعي للبول ________"
    },
    {
     "q": "In normal urine, the red blood cell amount is ________",
@@ -2112,7 +2295,8 @@ const SECTIONS = [
      "0 - 2 per high power field",
      "5 - 10 per high power field",
      "10 - 20 per high power field"
-    ]
+    ],
+    "tar": "عدد كريات الدم الحمرا في البول الطبيعي ________"
    },
    {
     "q": "The abnormal contents in urine are ________",
@@ -2131,7 +2315,8 @@ const SECTIONS = [
      "Water",
      "Epithelial cells"
     ],
-    "topic": "an abnormal content of urine"
+    "topic": "an abnormal content of urine",
+    "tar": "المحتويات غير الطبيعية في البول هي ________"
    },
    {
     "q": "Renal blood flow is measured by determination of ________",
@@ -2140,7 +2325,8 @@ const SECTIONS = [
      "Inulin clearance",
      "Creatinine clearance",
      "Urea clearance"
-    ]
+    ],
+    "tar": "الـ renal blood flow بيتقاس بتحديد ________"
    },
    {
     "q": "Glomerular filtration rate is measured by determination of ________",
@@ -2149,7 +2335,8 @@ const SECTIONS = [
      "PAHA clearance",
      "Urea clearance",
      "Glucose clearance"
-    ]
+    ],
+    "tar": "الـ glomerular filtration rate بيتقاس بتحديد ________"
    },
    {
     "q": "Glomerular filtration rate is defined as ________",
@@ -2158,7 +2345,8 @@ const SECTIONS = [
      "The volume of fluid reabsorbed from the renal tubules per unit time",
      "The volume of blood flowing through the kidney per unit time",
      "The volume of urine excreted per unit time"
-    ]
+    ],
+    "tar": "الـ glomerular filtration rate بيتعرّف إنه ________"
    },
    {
     "q": "The normal value of glomerular filtration rate is ________",
@@ -2167,7 +2355,8 @@ const SECTIONS = [
      "75 ml/min or 108 L/day",
      "180 ml/min or 260 L/day",
      "250 ml/min or 360 L/day"
-    ]
+    ],
+    "tar": "القيمة الطبيعية للـ glomerular filtration rate ________"
    },
    {
     "q": "Normal blood urea is ________",
@@ -2176,7 +2365,8 @@ const SECTIONS = [
      "5 - 15 mg/dl",
      "40 - 60 mg/dl",
      "60 - 100 mg/dl"
-    ]
+    ],
+    "tar": "اليوريا الطبيعية في الدم ________"
    },
    {
     "q": "Blood urea is a poor kidney function test as ________",
@@ -2185,7 +2375,8 @@ const SECTIONS = [
      "It is not filtered by the glomerulus",
      "It is secreted by the renal tubules",
      "It is affected by muscle mass"
-    ]
+    ],
+    "tar": "اليوريا في الدم اختبار ضعيف لوظائف الكلى لأنه ________"
    },
    {
     "q": "A raised creatinine level indicates ________",
@@ -2194,7 +2385,8 @@ const SECTIONS = [
      "Good renal function",
      "Renal stones",
      "Urinary tract infection"
-    ]
+    ],
+    "tar": "ارتفاع الكرياتينين بيدل على ________"
    },
    {
     "q": "Renal failure is defined as ________",
@@ -2203,7 +2395,8 @@ const SECTIONS = [
      "Sudden cessation of urine flow for 24 hours",
      "Inflammation of the glomeruli",
      "Progressive loss of liver function"
-    ]
+    ],
+    "tar": "الفشل الكلوي بيتعرّف إنه ________"
    },
    {
     "q": "Renal failure is characterized by ________",
@@ -2212,7 +2405,8 @@ const SECTIONS = [
      "Polyuria",
      "Hematuria",
      "Glycosuria"
-    ]
+    ],
+    "tar": "الفشل الكلوي بيتميز بـ ________"
    },
    {
     "q": "The other characteristic of renal failure is ________",
@@ -2221,7 +2415,8 @@ const SECTIONS = [
      "Proteinuria and hematuria",
      "Hyperglycemia and ketonuria",
      "Hypertension and bradycardia"
-    ]
+    ],
+    "tar": "صفة تانية للفشل الكلوي ________"
    },
    {
     "q": "Presence of a large amount of albumin in urine is called ________",
@@ -2230,7 +2425,8 @@ const SECTIONS = [
      "Glucosuria",
      "Hematuria",
      "Ketonuria"
-    ]
+    ],
+    "tar": "وجود كمية كبيرة من الألبيومين في البول اسمه ________"
    },
    {
     "q": "Albuminuria is due to ________",
@@ -2239,7 +2435,8 @@ const SECTIONS = [
      "Diabetes mellitus",
      "Urinary tract infection",
      "Kidney stones"
-    ]
+    ],
+    "tar": "الألبيومين في البول سببه ________"
    },
    {
     "q": "Presence of glucose in urine is called ________",
@@ -2248,7 +2445,8 @@ const SECTIONS = [
      "Albuminuria",
      "Ketonuria",
      "Hematuria"
-    ]
+    ],
+    "tar": "وجود جلوكوز في البول اسمه ________"
    },
    {
     "q": "Glucosuria indicates ________",
@@ -2257,7 +2455,8 @@ const SECTIONS = [
      "Renal disease",
      "Urinary tract infection",
      "Diabetes insipidus"
-    ]
+    ],
+    "tar": "الجلوكوز في البول بيدل على ________"
    },
    {
     "q": "Presence of ketone bodies in urine is called ________",
@@ -2266,7 +2465,8 @@ const SECTIONS = [
      "Glucosuria",
      "Albuminuria",
      "Pyuria"
-    ]
+    ],
+    "tar": "وجود أجسام كيتونية في البول اسمه ________"
    },
    {
     "q": "Ketonuria indicates ________",
@@ -2275,7 +2475,8 @@ const SECTIONS = [
      "Renal disease",
      "Urinary tract infection",
      "Liver cirrhosis"
-    ]
+    ],
+    "tar": "الكيتون في البول بيدل على ________"
    },
    {
     "q": "Presence of red blood cells (more than 10/HPF) in urine is called ________",
@@ -2285,7 +2486,8 @@ const SECTIONS = [
      "Pyuria",
      "Ketonuria",
      "Albuminuria"
-    ]
+    ],
+    "tar": "وجود كريات دم حمرا (أكتر من 10/HPF) في البول اسمه ________"
    },
    {
     "q": "Hematuria indicates ________",
@@ -2295,7 +2497,8 @@ const SECTIONS = [
      "Urinary tract infection",
      "Diabetes mellitus",
      "Renal glycosuria"
-    ]
+    ],
+    "tar": "الدم في البول (hematuria) بيدل على ________"
    },
    {
     "q": "Presence of white blood cells (more than 10/HPF) in urine is called ________",
@@ -2305,7 +2508,8 @@ const SECTIONS = [
      "Hematuria",
      "Glucosuria",
      "Ketonuria"
-    ]
+    ],
+    "tar": "وجود كريات دم بيضا (أكتر من 10/HPF) في البول اسمه ________"
    },
    {
     "q": "Pyuria indicates ________",
@@ -2315,7 +2519,8 @@ const SECTIONS = [
      "Kidney stones",
      "Diabetes mellitus",
      "Renal failure"
-    ]
+    ],
+    "tar": "الصديد في البول (pyuria) بيدل على ________"
    }
   ]
  },
@@ -2334,7 +2539,8 @@ const SECTIONS = [
      "Digital thermometer",
      "Tympanic thermometer",
      "Temporal artery thermometer"
-    ]
+    ],
+    "tar": "الشكل اللي فوق بيوضح ________"
    },
    {
     "q": "The thermometer is used to ________",
@@ -2344,7 +2550,8 @@ const SECTIONS = [
      "Measure arterial blood pressure",
      "Measure pulse rate",
      "Measure respiratory rate"
-    ]
+    ],
+    "tar": "الترمومتر بيستخدم في ________"
    },
    {
     "q": "The sites for measurement are ________",
@@ -2354,7 +2561,8 @@ const SECTIONS = [
      "Oral, tympanic and axillary",
      "Rectal, tympanic and temporal",
      "Oral, rectal and tympanic"
-    ]
+    ],
+    "tar": "أماكن القياس هي ________"
    },
    {
     "q": "The normal value ranges from ________",
@@ -2364,7 +2572,8 @@ const SECTIONS = [
      "35 - 36 °C",
      "37.5 - 38.5 °C",
      "38 - 39 °C"
-    ]
+    ],
+    "tar": "القيمة الطبيعية بتتراوح من ________"
    },
    {
     "q": "Other types of thermometers include ________",
@@ -2381,7 +2590,8 @@ const SECTIONS = [
      "Stethoscope",
      "Electrocardiograph"
     ],
-    "topic": "a type of thermometer"
+    "topic": "a type of thermometer",
+    "tar": "أنواع تانية من الترمومترات منها ________"
    },
    {
     "q": "Causes of a false low oral reading: ________",
@@ -2398,7 +2608,8 @@ const SECTIONS = [
      "Recent rectal surgery",
      "Diarrhea"
     ],
-    "topic": "a cause of a false low oral reading"
+    "topic": "a cause of a false low oral reading",
+    "tar": "أسباب القراءة الفموية المنخفضة الغلط: ________"
    },
    {
     "q": "Causes of a false high oral reading: ________",
@@ -2414,7 +2625,8 @@ const SECTIONS = [
      "Axilla is moist",
      "Colostomy"
     ],
-    "topic": "a cause of a false high oral reading"
+    "topic": "a cause of a false high oral reading",
+    "tar": "أسباب القراءة الفموية المرتفعة الغلط: ________"
    },
    {
     "q": "When you don't take oral temperature: ________",
@@ -2436,7 +2648,8 @@ const SECTIONS = [
      "Colostomy",
      "Diarrhea or constipation"
     ],
-    "topic": "a condition in which you don't take the oral temperature"
+    "topic": "a condition in which you don't take the oral temperature",
+    "tar": "إمتى متاخدش درجة الحرارة من الفم: ________"
    },
    {
     "q": "Rectal temperature is ________ than oral temperature",
@@ -2446,7 +2659,8 @@ const SECTIONS = [
      "1/2 degree lower",
      "1 degree higher",
      "The same as oral temperature"
-    ]
+    ],
+    "tar": "درجة حرارة المستقيم ________ من درجة حرارة الفم"
    },
    {
     "q": "Axillary temperature is ________ than oral temperature",
@@ -2456,7 +2670,8 @@ const SECTIONS = [
      "1/2 degree higher",
      "1 degree lower",
      "The same as oral temperature"
-    ]
+    ],
+    "tar": "درجة حرارة الإبط ________ من درجة حرارة الفم"
    },
    {
     "q": "When you don't take axillary temperature: ________",
@@ -2472,7 +2687,8 @@ const SECTIONS = [
      "Colostomy",
      "Oxygen administration"
     ],
-    "topic": "a condition in which you don't take the axillary temperature"
+    "topic": "a condition in which you don't take the axillary temperature",
+    "tar": "إمتى متاخدش درجة الحرارة من الإبط: ________"
    },
    {
     "q": "When you don't take rectal temperature: ________",
@@ -2492,7 +2708,8 @@ const SECTIONS = [
      "Axilla is moist",
      "Immediately after the patient bathes"
     ],
-    "topic": "a condition in which you don't take the rectal temperature"
+    "topic": "a condition in which you don't take the rectal temperature",
+    "tar": "إمتى متاخدش درجة الحرارة من المستقيم: ________"
    },
    {
     "q": "What are the physiological variations of the normal temperature value?",
@@ -2512,11 +2729,12 @@ const SECTIONS = [
      "Serum creatinine",
      "Glomerular filtration rate"
     ],
-    "topic": "a physiological variation of the normal body temperature"
+    "topic": "a physiological variation of the normal body temperature",
+    "tar": "إيه التغيرات الفسيولوجية للقيمة الطبيعية لدرجة الحرارة؟"
    }
   ]
  }
-];;
+];
 
 const ZAYTOUNA = [
  {
