@@ -16,6 +16,7 @@ let correctCount = 0;
 let lastScreen = 'home-screen';
 
 const LS_KEY = 'physio_rev2_answers_v3';   // one record per question, written the moment it is answered
+const R2_KEY = 'physio_rev2_round2_v1';    // the second round: questions he added by hand or keeps missing
 
 /* ---------------- helpers ---------------- */
 function esc(s) {
@@ -63,6 +64,53 @@ function answeredCount(questions) {
 }
 function sectionOf(id) { return SECTIONS.find(s => s.id === id); }
 
+/* ---------------- second round ----------------
+   Same idea as the Morphology_3 mistakes list: a question stays in the round
+   until it is passed. He adds one by hand from the curtain, and a wrong MCQ
+   answer drops it in on its own. */
+function loadR2() {
+    try {
+        const raw = localStorage.getItem(R2_KEY);
+        return raw ? JSON.parse(raw) : {};
+    } catch (e) { return {}; }
+}
+function saveR2(o) {
+    try { localStorage.setItem(R2_KEY, JSON.stringify(o)); return true; }
+    catch (e) { return false; }
+}
+function r2Entry(q) {
+    return loadR2()[qKey(q)] || { added: false, wrong: 0, right: 0, unresolved: false };
+}
+function inRound2(q) { return !!r2Entry(q).unresolved; }
+function toggleRound2(q) {
+    const all = loadR2();
+    const k = qKey(q);
+    const e = all[k] || { added: false, wrong: 0, right: 0, unresolved: false };
+    if (e.unresolved) { e.unresolved = false; e.added = false; }
+    else { e.unresolved = true; e.added = true; }
+    all[k] = e;
+    saveR2(all);
+}
+function markRound2(q, correct) {
+    const all = loadR2();
+    const k = qKey(q);
+    const e = all[k] || { added: false, wrong: 0, right: 0, unresolved: false };
+    if (correct) {
+        e.right++;
+        if (e.unresolved && !e.added) e.unresolved = false;   // passed on its own
+    } else {
+        e.wrong++;
+        e.unresolved = true;                                  // missed: comes back in round 2
+    }
+    all[k] = e;
+    saveR2(all);
+}
+function round2List() {
+    const all = loadR2();
+    return uniqueAll().filter(q => { const e = all[qKey(q)]; return !!(e && e.unresolved); });
+}
+function round2Count() { return round2List().length; }
+
 function uniqueAll() {
     const seen = new Set();
     const out = [];
@@ -103,6 +151,7 @@ function renderHome() {
         </button>`;
     });
     const mixedDone = answeredCount(uniqueAll());
+    const r2n = round2Count();
     html += `
         <button type="button" class="duo-card duo-card-yellow" onclick="startAll()">
             <div class="card-icon-bubble">
@@ -112,6 +161,19 @@ function renderHome() {
                 <h2>Mixed exam <span class="card-ar">كل الأسئلة</span></h2>
                 <p>All ${totalQuestions()} questions from the ${SECTIONS.length} sections, shuffled</p>
                 <span class="q-count">${mixedDone ? mixedDone + ' of ' + totalQuestions() + ' done' : totalQuestions() + ' questions'}</span>
+            </div>
+            <span class="card-arrow">
+                <svg viewBox="0 0 24 24" class="svg-arrow"><path fill="currentColor" d="M8.59 16.59L13.17 12L8.59 7.41L10 6l6 6l-6 6l-1.41-1.41z"/></svg>
+            </span>
+        </button>
+        <button type="button" class="duo-card duo-card-round2${r2n ? '' : ' is-empty'}" onclick="startRound2()">
+            <div class="card-icon-bubble">
+                <svg viewBox="0 0 24 24" class="svg-icon"><path fill="currentColor" d="M17 3H7a2 2 0 0 0-2 2v16l7-3l7 3V5a2 2 0 0 0-2-2z"/></svg>
+            </div>
+            <div class="card-content">
+                <h2>Round 2 <span class="card-ar">الجولة التانية</span></h2>
+                <p>الأسئلة اللي مش حافظها: بتتجمّع من وضع الستارة ومن الغلط في الأسئلة</p>
+                <span class="q-count">${r2n ? r2n + ' question' + (r2n > 1 ? 's' : '') + ' waiting' : 'مفيش أسئلة لسه · ضيف من جوه السؤال'}</span>
             </div>
             <span class="card-arrow">
                 <svg viewBox="0 0 24 24" class="svg-arrow"><path fill="currentColor" d="M8.59 16.59L13.17 12L8.59 7.41L10 6l6 6l-6 6l-1.41-1.41z"/></svg>
@@ -209,6 +271,12 @@ function startAll() {
     buildQueue(shuffle(uniqueAll()), 'Mixed exam', null);
 }
 
+function startRound2() {
+    const list = round2List();
+    if (!list.length) return;
+    buildQueue(shuffle(list), 'Round 2 · ' + list.length + ' questions', null);
+}
+
 /* ---------------- mode ---------------- */
 function applyModeUI() {
     const badge = document.getElementById('mode-badge');
@@ -276,6 +344,20 @@ function renderQuestion() {
         img.removeAttribute('data-src');
         img.src = '';
         img.style.display = 'none';
+    }
+
+    /* the second-round control sits on the question, curtain mode only */
+    const r2Row = document.getElementById('r2-row');
+    const r2Btn = document.getElementById('r2-btn');
+    if (r2Row && r2Btn) {
+        if (isEssayMode) {
+            const on = inRound2(q);
+            r2Row.style.display = 'flex';
+            r2Btn.classList.toggle('on', on);
+            document.getElementById('r2-label').innerText = on ? 'In Round 2 · tap to remove' : 'Add to Round 2';
+        } else {
+            r2Row.style.display = 'none';
+        }
     }
 
     /* options / curtain / hint */
@@ -365,6 +447,23 @@ window.addEventListener('resize', () => {
     if (document.getElementById('quiz-screen').classList.contains('active')) equalizeOptions();
 });
 
+function toggleCurrentRound2() {
+    const q = queue[idx];
+    if (!q) return;
+    toggleRound2(q);
+    renderQuestion();
+}
+
+function hideCurtain() {
+    const q = queue[idx];
+    if (!q) return;
+    q.revealed = false;
+    const st = loadStore();
+    const k = qKey(q);
+    if (st[k]) { st[k].revealed = false; persistStore(st); }
+    renderQuestion();
+}
+
 function revealCurtain() {
     document.getElementById('curtain-sheet').style.display = 'none';
     document.getElementById('curtain-content').style.display = 'block';
@@ -378,6 +477,7 @@ function selectOption(opt, step) {
     q.pick = opt;
     q.done = true;
     recordAnswer(q, opt, opt === step.ans);
+    markRound2(q, opt === step.ans);
     if (opt === step.ans) { correctCount++; }
     else { q.wrong = true; if (missed.indexOf(q) === -1) missed.push(q); }
     renderQuestion();

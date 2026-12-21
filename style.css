@@ -1028,3 +1028,30 @@ body[data-screen="zaytouna-screen"] #zaytouna-btn { display: none; }
     line-height: 1.5;
     margin-bottom: 6px;
 }
+
+/* ---------------- second round (الجولة التانية) ---------------- */
+.r2-row { display: flex; justify-content: flex-start; margin: 0 0 14px; }
+.r2-btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 9px 15px; border-radius: 14px; cursor: pointer;
+    border: 2px solid var(--border-color); border-bottom: 4px solid var(--border-depth);
+    background: #FFFFFF; color: #7C3AED;
+    font-family: inherit; font-size: 12.5px; font-weight: 800;
+    letter-spacing: 0.3px; text-transform: uppercase;
+    transition: transform 0.12s ease, background 0.12s ease, border-color 0.12s ease;
+}
+.r2-btn svg { width: 16px; height: 16px; }
+.r2-btn:active { transform: translateY(2px); border-bottom-width: 2px; }
+.r2-btn.on { background: #F1E9FF; border-color: #C9AFFF; border-bottom-color: #A97CF0; color: #5B21B6; }
+
+.rehide-btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    margin-top: 14px; padding: 10px 16px; border-radius: 14px;
+    border: 2px dashed #C9C9C9; background: #FAFAFA; color: #666;
+    cursor: pointer; font-family: inherit; font-size: 12.5px; font-weight: 800;
+}
+.rehide-btn svg { width: 16px; height: 16px; }
+.rehide-btn:active { transform: translateY(1px); }
+
+.duo-card-round2 .card-icon-bubble { background: #F1E9FF; color: #7C3AED; }
+.duo-card-round2.is-empty { opacity: 0.62; }
