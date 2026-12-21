@@ -304,21 +304,10 @@ function renderQuestion() {
         explEl.innerHTML = q.note ? ('⚠️ ' + esc(q.note)) : '';
         explEl.style.display = q.note ? 'block' : 'none';
 
-        /* choices stay visible in essay mode */
+        /* essay mode shows the question and the curtain only - the choices come
+           back when he taps the eye and switches to MCQ */
         optBox.innerHTML = '';
-        if (q.essayOpts) {
-            optBox.style.display = 'grid';
-            q.essayOpts.forEach(opt => {
-                const b = document.createElement('button');
-                b.type = 'button';
-                b.className = 'option-btn' + (opt.length > 34 ? ' long' : '') + (q.pick === opt ? ' picked' : '');
-                b.innerText = opt;
-                b.onclick = () => { q.pick = (q.pick === opt) ? null : opt; renderQuestion(); };
-                optBox.appendChild(b);
-            });
-        } else {
-            optBox.style.display = 'none';
-        }
+        optBox.style.display = 'none';
     } else {
         document.getElementById('quiz-body').insertBefore(curtainBox, document.getElementById('hint-box'));
         curtainBox.style.display = 'none';
