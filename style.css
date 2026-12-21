@@ -813,6 +813,7 @@ body {
 }
 .duo-card-red .card-icon-bubble { background-color: #FFE9E9; color: var(--duo-red-dark); }
 .duo-card-yellow .card-icon-bubble { background-color: #FFF7DB; color: var(--duo-yellow-dark); }
+.duo-card-purple .card-icon-bubble { background-color: #F1E9FF; color: #7C3AED; }
 
 .blank {
     display: inline-block;

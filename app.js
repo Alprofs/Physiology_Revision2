@@ -25,7 +25,19 @@ function shuffle(a) {
     }
     return arr;
 }
-function totalQuestions() { return SECTIONS.reduce((n, s) => n + s.questions.length, 0); }
+function uniqueAll() {
+    const seen = new Set();
+    const out = [];
+    const ordered = SECTIONS.filter(s => s.id !== 'exams').concat(SECTIONS.filter(s => s.id === 'exams'));
+    ordered.forEach(s => s.questions.forEach(q => {
+        const k = String(q.q) + '\u0001' + JSON.stringify(q.a) + '\u0001' + (q.img || '');
+        if (seen.has(k)) return;
+        seen.add(k);
+        out.push(Object.assign({}, q, { secName: s.name }));
+    }));
+    return out;
+}
+function totalQuestions() { return uniqueAll().length; }
 function loadProgress() { try { return JSON.parse(localStorage.getItem(LS_KEY) || '{}'); } catch (e) { return {}; } }
 function saveProgress(o) { try { localStorage.setItem(LS_KEY, JSON.stringify(o)); } catch (e) {} }
 function sectionOf(id) { return SECTIONS.find(s => s.id === id); }
@@ -59,7 +71,7 @@ function renderHome() {
             </div>
             <div class="card-content">
                 <h2>Mixed exam</h2>
-                <p>All ${totalQuestions()} questions from the six sections, shuffled</p>
+                <p>All ${totalQuestions()} questions from the ${SECTIONS.length} sections, shuffled</p>
             </div>
             <span class="card-arrow">
                 <svg viewBox="0 0 24 24" class="svg-arrow"><path fill="currentColor" d="M8.59 16.59L13.17 12L8.59 7.41L10 6l6 6l-6 6l-1.41-1.41z"/></svg>
@@ -81,9 +93,7 @@ function startSection(id) {
     buildQueue(sec.questions, sec.name, sec.id);
 }
 function startAll() {
-    const all = [];
-    SECTIONS.forEach(s => s.questions.forEach(q => all.push(Object.assign({}, q, { secName: s.name }))));
-    buildQueue(shuffle(all), 'Mixed exam', null);
+    buildQueue(shuffle(uniqueAll()), 'Mixed exam', null);
 }
 
 /* ============ MCQ steps ============ */

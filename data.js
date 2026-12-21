@@ -1,6 +1,814 @@
 /* Physiology Practical Revision - Part 2 · data */
 const SECTIONS = [
  {
+  "id": "exams",
+  "name": "Previous exams",
+  "ar": "امتحانات سابقة",
+  "desc": "Only the slides that came in previous sheet exams",
+  "color": "purple",
+  "questions": [
+   {
+    "q": "The first interval is called ________",
+    "a": "P-R interval",
+    "img": "img/ecg_pr.jpg",
+    "d": [
+     "Q-T interval",
+     "S-T segment",
+     "QRS complex"
+    ],
+    "from": "ECG"
+   },
+   {
+    "q": "The P-R interval is the period from ________",
+    "a": "The beginning of the P wave",
+    "img": "img/ecg_pr.jpg",
+    "d": [
+     "The end of the P wave",
+     "The beginning of the T wave",
+     "The end of the QRS complex"
+    ],
+    "from": "ECG"
+   },
+   {
+    "q": "The P-R interval ends at ________",
+    "a": "The beginning of the Q wave, or the R wave if the Q wave is absent",
+    "img": "img/ecg_pr.jpg",
+    "d": [
+     "The end of the T wave",
+     "The beginning of the T wave",
+     "The end of the P wave"
+    ],
+    "from": "ECG"
+   },
+   {
+    "q": "The P-R interval represents ________",
+    "a": "Conduction time in the AV node",
+    "img": "img/ecg_pr.jpg",
+    "d": [
+     "Conduction time in the bundle of His",
+     "Ventricular excitation and recovery",
+     "Complete depolarization of the ventricle"
+    ],
+    "from": "ECG"
+   },
+   {
+    "q": "The duration of the P-R interval is ________",
+    "a": "0.1 - 0.2 second",
+    "img": "img/ecg_pr.jpg",
+    "d": [
+     "0.2 - 0.3 second",
+     "0.04 - 0.12 second",
+     "0.3 - 0.4 second"
+    ],
+    "from": "ECG"
+   },
+   {
+    "q": "The P-R interval is prolonged in ________",
+    "a": "Delayed conductivity in the AV bundle, as in AV block (first degree AV block)",
+    "img": "img/ecg_pr.jpg",
+    "d": [
+     "Myocardial injury",
+     "Ventricular hypertrophy",
+     "Pericardial effusion"
+    ],
+    "from": "ECG"
+   },
+   {
+    "q": "The second interval is called ________",
+    "a": "Q-T interval",
+    "img": "img/ecg_qt.jpg",
+    "d": [
+     "P-R interval",
+     "S-T segment",
+     "QRS complex"
+    ],
+    "from": "ECG"
+   },
+   {
+    "q": "The Q-T interval is the period from ________",
+    "a": "The beginning of the Q wave (or the R wave, if the Q wave is absent)",
+    "img": "img/ecg_qt.jpg",
+    "d": [
+     "The end of the P wave",
+     "The beginning of the P wave",
+     "The end of the QRS complex"
+    ],
+    "from": "ECG"
+   },
+   {
+    "q": "The Q-T interval ends at ________",
+    "a": "The end of the T wave",
+    "img": "img/ecg_qt.jpg",
+    "d": [
+     "The beginning of the T wave",
+     "The end of the S wave",
+     "The end of the P wave"
+    ],
+    "from": "ECG"
+   },
+   {
+    "q": "The Q-T interval represents ________",
+    "a": "Ventricular excitation and recovery",
+    "img": "img/ecg_qt.jpg",
+    "d": [
+     "Ventricular depolarization only",
+     "Atrial depolarization",
+     "Conduction time in the AV node"
+    ],
+    "from": "ECG"
+   },
+   {
+    "q": "The third segment is called ________",
+    "a": "S-T segment",
+    "img": "img/ecg_st.jpg",
+    "d": [
+     "P-R interval",
+     "Q-T interval",
+     "QRS complex"
+    ],
+    "from": "ECG"
+   },
+   {
+    "q": "The S-T segment is a ________ line",
+    "a": "Isoelectric",
+    "img": "img/ecg_st.jpg",
+    "d": [
+     "Isometric",
+     "Isotonic",
+     "Biphasic"
+    ],
+    "from": "ECG"
+   },
+   {
+    "q": "The S-T segment starts at ________",
+    "a": "The end of the S wave",
+    "img": "img/ecg_st.jpg",
+    "d": [
+     "The beginning of the S wave",
+     "The end of the T wave",
+     "The beginning of the Q wave"
+    ],
+    "from": "ECG"
+   },
+   {
+    "q": "The S-T segment ends at ________",
+    "a": "The beginning of the T wave",
+    "img": "img/ecg_st.jpg",
+    "d": [
+     "The end of the T wave",
+     "The beginning of the P wave",
+     "The end of the P-R interval"
+    ],
+    "from": "ECG"
+   },
+   {
+    "q": "The S-T segment represents ________",
+    "a": "Complete depolarization of the ventricle",
+    "img": "img/ecg_st.jpg",
+    "d": [
+     "Complete repolarization of the ventricle",
+     "Depolarization of the atria",
+     "Conduction through the AV node"
+    ],
+    "from": "ECG"
+   },
+   {
+    "q": "The S-T segment is raised or depressed in ________",
+    "a": "Myocardial injury",
+    "img": "img/ecg_st.jpg",
+    "d": [
+     "Pericardial effusion",
+     "Heart block",
+     "Valvular stenosis"
+    ],
+    "from": "ECG"
+   },
+   {
+    "q": "The figure shows ________",
+    "a": "Measurement of pulse rate",
+    "img": "img/pulse_photo.jpg",
+    "d": [
+     "Measurement of arterial blood pressure",
+     "Measurement of body temperature",
+     "Measurement of the respiratory rate"
+    ],
+    "from": "Pulse rate"
+   },
+   {
+    "q": "Pulse rate is defined as ________",
+    "a": "The number of heart beats in one minute",
+    "img": "img/pulse_photo.jpg",
+    "d": [
+     "The number of heart beats in 30 seconds",
+     "The volume of blood ejected per beat",
+     "The number of respiratory cycles in one minute"
+    ],
+    "from": "Pulse rate"
+   },
+   {
+    "q": "The normal range of pulse rate in adults is ________",
+    "a": "60 - 90 beats/minute",
+    "img": "img/pulse_photo.jpg",
+    "d": [
+     "40 - 60 beats/minute",
+     "70 - 100 beats/minute",
+     "100 - 120 beats/minute"
+    ],
+    "from": "Pulse rate"
+   },
+   {
+    "q": "The normal range of pulse rate in the newborn is ________",
+    "a": "100 - 180 beats/minute",
+    "img": "img/pulse_photo.jpg",
+    "d": [
+     "60 - 90 beats/minute",
+     "80 - 120 beats/minute",
+     "120 - 200 beats/minute"
+    ],
+    "from": "Pulse rate"
+   },
+   {
+    "q": "Abnormal heart rhythm is called ________",
+    "a": "Arrhythmia",
+    "img": "img/pulse_photo.jpg",
+    "d": [
+     "Tachycardia",
+     "Bradycardia",
+     "Dyspnea"
+    ],
+    "from": "Pulse rate"
+   },
+   {
+    "q": "If the heart rate is above 100 beats/min it is called ________",
+    "a": "Tachycardia",
+    "img": "img/pulse_photo.jpg",
+    "d": [
+     "Bradycardia",
+     "Arrhythmia",
+     "Hypertension"
+    ],
+    "from": "Pulse rate"
+   },
+   {
+    "q": "Tachycardia is caused by ________",
+    "a": [
+     "Sympathetic stimulation",
+     "Fever",
+     "Hyperthyroidism",
+     "Anemia"
+    ],
+    "img": "img/pulse_photo.jpg",
+    "d": [
+     "Vagal stimulation",
+     "Hypothyroidism",
+     "Hypothermia",
+     "Increased intracranial pressure",
+     "Carotid sinus massage"
+    ],
+    "topic": "a cause of tachycardia",
+    "from": "Pulse rate"
+   },
+   {
+    "q": "A heart rate below 60 beats/min is called ________",
+    "a": "Bradycardia",
+    "img": "img/pulse_photo.jpg",
+    "d": [
+     "Tachycardia",
+     "Arrhythmia",
+     "Hypotension"
+    ],
+    "from": "Pulse rate"
+   },
+   {
+    "q": "Bradycardia could be caused by ________",
+    "a": [
+     "Vagal stimulation",
+     "Hypothyroidism",
+     "Hypothermia"
+    ],
+    "img": "img/pulse_photo.jpg",
+    "d": [
+     "Sympathetic stimulation",
+     "Fever",
+     "Hyperthyroidism",
+     "Anemia",
+     "Exercise"
+    ],
+    "topic": "a cause of bradycardia",
+    "from": "Pulse rate"
+   },
+   {
+    "q": "The pulse rate may be affected by the following factors: ________",
+    "a": [
+     "Age: pulse rate is higher in the newborn",
+     "Sex: male's pulse rate is slightly lower",
+     "Having cardiovascular disease, or diabetes",
+     "Exercise: increases pulse rate",
+     "Fever: increases pulse rate",
+     "Being a smoker",
+     "Body position",
+     "Emotions",
+     "Body size",
+     "Medication"
+    ],
+    "img": "img/pulse_photo.jpg",
+    "d": [
+     "Elasticity of the lungs",
+     "Resistance of respiratory passages to air flow",
+     "Protein intake",
+     "Glomerular filtration rate",
+     "Residual volume"
+    ],
+    "topic": "a factor that affects the pulse rate",
+    "from": "Pulse rate"
+   },
+   {
+    "q": "The site of pulse measurement shown in the figure is ________",
+    "a": "Radial artery in the wrist",
+    "img": "img/pulse_radial.jpg",
+    "d": [
+     "Brachial artery",
+     "Ulnar artery",
+     "Femoral artery"
+    ],
+    "from": "Pulse rate"
+   },
+   {
+    "q": "The name of the apparatus is ________",
+    "a": "Mercury sphygmomanometer",
+    "img": "img/bp_apparatus.jpg",
+    "d": [
+     "Aneroid sphygmomanometer",
+     "Spirometer",
+     "Thermometer"
+    ],
+    "from": "Arterial blood pressure"
+   },
+   {
+    "q": "The name of the second apparatus is ________",
+    "a": "Stethoscope",
+    "img": "img/bp_stethoscope.jpg",
+    "d": [
+     "Sphygmomanometer",
+     "Spirometer",
+     "Thermometer"
+    ],
+    "from": "Arterial blood pressure"
+   },
+   {
+    "q": "The apparatus is used to measure ________",
+    "a": "Arterial blood pressure",
+    "img": "img/bp_apparatus.jpg",
+    "d": [
+     "Venous blood pressure",
+     "Intraocular pressure",
+     "Pulse rate"
+    ],
+    "from": "Arterial blood pressure"
+   },
+   {
+    "q": "Arterial blood pressure is measured in two values: ________",
+    "a": "Systolic blood pressure",
+    "img": "img/bp_apparatus.jpg",
+    "d": [
+     "Diastolic blood pressure",
+     "Mean arterial pressure",
+     "Pulse pressure"
+    ],
+    "from": "Arterial blood pressure"
+   },
+   {
+    "q": "The second value of arterial blood pressure is ________",
+    "a": "Diastolic blood pressure",
+    "img": "img/bp_apparatus.jpg",
+    "d": [
+     "Systolic blood pressure",
+     "Mean arterial pressure",
+     "Pulse pressure"
+    ],
+    "from": "Arterial blood pressure"
+   },
+   {
+    "q": "The indication of this test is ________",
+    "a": "To diagnose hypertension",
+    "img": "img/bp_apparatus.jpg",
+    "d": [
+     "To diagnose hypotension",
+     "To diagnose arrhythmia",
+     "To diagnose anemia"
+    ],
+    "from": "Arterial blood pressure"
+   },
+   {
+    "q": "The other indication of this test is ________",
+    "a": "To diagnose hypotension",
+    "img": "img/bp_apparatus.jpg",
+    "d": [
+     "To diagnose hypertension",
+     "To measure the heart rate",
+     "To assess renal function"
+    ],
+    "from": "Arterial blood pressure"
+   },
+   {
+    "q": "Normal arterial blood pressure reading in an adult is ________",
+    "a": "120/80 mm Hg",
+    "d": [
+     "100/60 mm Hg",
+     "140/90 mm Hg",
+     "160/100 mm Hg"
+    ],
+    "from": "Arterial blood pressure"
+   },
+   {
+    "q": "A reading above 140/90 mm Hg is called ________",
+    "a": "Hypertension",
+    "d": [
+     "Hypotension",
+     "Normal blood pressure",
+     "Hypertensive crisis"
+    ],
+    "from": "Arterial blood pressure"
+   },
+   {
+    "q": "The sites of blood pressure measurement include ________",
+    "a": [
+     "Radial artery",
+     "Brachial artery",
+     "Popliteal artery",
+     "Posterior tibial artery",
+     "Dorsalis pedis artery"
+    ],
+    "d": [
+     "Carotid artery",
+     "Temporal artery",
+     "Femoral vein",
+     "Apex of the heart",
+     "Pedal vein"
+    ],
+    "topic": "a site of blood pressure measurement",
+    "from": "Arterial blood pressure"
+   },
+   {
+    "q": "The precautions that should be taken before measurement: ________",
+    "a": [
+     "Don't eat or drink before measurement",
+     "Avoid smoking before measurement",
+     "Rest in a comfortable chair",
+     "Avoid talking",
+     "Empty your bladder",
+     "Rest both feet flat on the ground",
+     "Rest your arm with the cuff on a table",
+     "Make sure the blood pressure cuff is snug",
+     "The cuff should be against your bare skin"
+    ],
+    "d": [
+     "Exercise for 10 minutes before measurement",
+     "Measure immediately after smoking",
+     "Cross your legs during measurement",
+     "Let the arm hang down",
+     "Talk during the measurement"
+    ],
+    "topic": "a precaution taken before measuring blood pressure",
+    "from": "Arterial blood pressure"
+   },
+   {
+    "q": "Normal urine volume is ________",
+    "a": "1 - 2 liters/24 hours",
+    "d": [
+     "0.5 - 1 liter/24 hours",
+     "2 - 3 liters/24 hours",
+     "3 - 4 liters/24 hours"
+    ],
+    "from": "Renal function tests"
+   },
+   {
+    "q": "A urine volume below 400 ml/day is called ________",
+    "a": "Oliguria",
+    "d": [
+     "Polyuria",
+     "Anuria",
+     "Nocturia"
+    ],
+    "from": "Renal function tests"
+   },
+   {
+    "q": "A urine volume above 2.5 liters/day is called ________",
+    "a": "Polyuria",
+    "d": [
+     "Oliguria",
+     "Anuria",
+     "Dysuria"
+    ],
+    "from": "Renal function tests"
+   },
+   {
+    "q": "Normal pH of urine is ________",
+    "a": "4.6 - 8 (average 6)",
+    "d": [
+     "1 - 3",
+     "7.35 - 7.45",
+     "8 - 10"
+    ],
+    "from": "Renal function tests"
+   },
+   {
+    "q": "In normal urine, the red blood cell amount is ________",
+    "a": "0 - 5 per high power field",
+    "d": [
+     "0 - 2 per high power field",
+     "5 - 10 per high power field",
+     "10 - 20 per high power field"
+    ],
+    "from": "Renal function tests"
+   },
+   {
+    "q": "The abnormal contents in urine are ________",
+    "a": [
+     "Albuminuria",
+     "Glucosuria",
+     "Hematuria",
+     "Pyuria",
+     "Ketonuria"
+    ],
+    "note": "The sheet says \"two abnormal contents\" but lists five. Write five.",
+    "d": [
+     "Urea",
+     "Creatinine",
+     "Sodium ions",
+     "Water",
+     "Epithelial cells"
+    ],
+    "topic": "an abnormal content of urine",
+    "from": "Renal function tests"
+   },
+   {
+    "q": "Renal blood flow is measured by determination of ________",
+    "a": "PAHA clearance",
+    "d": [
+     "Inulin clearance",
+     "Creatinine clearance",
+     "Urea clearance"
+    ],
+    "from": "Renal function tests"
+   },
+   {
+    "q": "Glomerular filtration rate is measured by determination of ________",
+    "a": "Inulin & creatinine clearance",
+    "d": [
+     "PAHA clearance",
+     "Urea clearance",
+     "Glucose clearance"
+    ],
+    "from": "Renal function tests"
+   },
+   {
+    "q": "Glomerular filtration rate is defined as ________",
+    "a": "The volume of fluid filtered from the renal glomerular capillaries into the Bowman's capsule per unit time",
+    "d": [
+     "The volume of fluid reabsorbed from the renal tubules per unit time",
+     "The volume of blood flowing through the kidney per unit time",
+     "The volume of urine excreted per unit time"
+    ],
+    "from": "Renal function tests"
+   },
+   {
+    "q": "The normal value of glomerular filtration rate is ________",
+    "a": "125 ml/min or 180 L/day",
+    "d": [
+     "75 ml/min or 108 L/day",
+     "180 ml/min or 260 L/day",
+     "250 ml/min or 360 L/day"
+    ],
+    "from": "Renal function tests"
+   },
+   {
+    "q": "Normal blood urea is ________",
+    "a": "20 - 40 mg/dl",
+    "d": [
+     "5 - 15 mg/dl",
+     "40 - 60 mg/dl",
+     "60 - 100 mg/dl"
+    ],
+    "from": "Renal function tests"
+   },
+   {
+    "q": "Blood urea is a poor kidney function test as ________",
+    "a": "It varies with protein intake",
+    "d": [
+     "It is not filtered by the glomerulus",
+     "It is secreted by the renal tubules",
+     "It is affected by muscle mass"
+    ],
+    "from": "Renal function tests"
+   },
+   {
+    "q": "A raised creatinine level indicates ________",
+    "a": "Poor renal function",
+    "d": [
+     "Good renal function",
+     "Renal stones",
+     "Urinary tract infection"
+    ],
+    "from": "Renal function tests"
+   },
+   {
+    "q": "Renal failure is defined as ________",
+    "a": "Progressive loss of renal function",
+    "d": [
+     "Sudden cessation of urine flow for 24 hours",
+     "Inflammation of the glomeruli",
+     "Progressive loss of liver function"
+    ],
+    "from": "Renal function tests"
+   },
+   {
+    "q": "Renal failure is characterized by ________",
+    "a": "Oliguria",
+    "d": [
+     "Polyuria",
+     "Hematuria",
+     "Glycosuria"
+    ],
+    "from": "Renal function tests"
+   },
+   {
+    "q": "The other characteristic of renal failure is ________",
+    "a": "Fluid and electrolyte imbalance",
+    "d": [
+     "Proteinuria and hematuria",
+     "Hyperglycemia and ketonuria",
+     "Hypertension and bradycardia"
+    ],
+    "from": "Renal function tests"
+   },
+   {
+    "q": "Presence of red blood cells (more than 10/HPF) in urine is called ________",
+    "a": "Hematuria",
+    "img": "img/renal_cells.jpg",
+    "d": [
+     "Pyuria",
+     "Ketonuria",
+     "Albuminuria"
+    ],
+    "from": "Renal function tests"
+   },
+   {
+    "q": "Hematuria indicates ________",
+    "a": "Kidney disease, stones, tumors",
+    "img": "img/renal_cells.jpg",
+    "d": [
+     "Urinary tract infection",
+     "Diabetes mellitus",
+     "Renal glycosuria"
+    ],
+    "from": "Renal function tests"
+   },
+   {
+    "q": "Presence of white blood cells (more than 10/HPF) in urine is called ________",
+    "a": "Pyuria",
+    "img": "img/renal_cells.jpg",
+    "d": [
+     "Hematuria",
+     "Glucosuria",
+     "Ketonuria"
+    ],
+    "from": "Renal function tests"
+   },
+   {
+    "q": "Pyuria indicates ________",
+    "a": "Urinary tract infection",
+    "img": "img/renal_cells.jpg",
+    "d": [
+     "Kidney stones",
+     "Diabetes mellitus",
+     "Renal failure"
+    ],
+    "from": "Renal function tests"
+   },
+   {
+    "q": "The figure shows ________",
+    "a": "Mercury thermometer",
+    "img": "img/temp_thermometer.jpg",
+    "d": [
+     "Digital thermometer",
+     "Tympanic thermometer",
+     "Temporal artery thermometer"
+    ],
+    "from": "Body temperature"
+   },
+   {
+    "q": "The thermometer is used to ________",
+    "a": "Measure body temperature",
+    "img": "img/temp_thermometer.jpg",
+    "d": [
+     "Measure arterial blood pressure",
+     "Measure pulse rate",
+     "Measure respiratory rate"
+    ],
+    "from": "Body temperature"
+   },
+   {
+    "q": "The sites for measurement are ________",
+    "a": "Oral, rectal and axillary",
+    "img": "img/temp_thermometer.jpg",
+    "d": [
+     "Oral, tympanic and axillary",
+     "Rectal, tympanic and temporal",
+     "Oral, rectal and tympanic"
+    ],
+    "from": "Body temperature"
+   },
+   {
+    "q": "The normal value ranges from ________",
+    "a": "36.5 to 37.2 °C",
+    "img": "img/temp_thermometer.jpg",
+    "d": [
+     "35 - 36 °C",
+     "37.5 - 38.5 °C",
+     "38 - 39 °C"
+    ],
+    "from": "Body temperature"
+   },
+   {
+    "q": "Other types of thermometers include ________",
+    "a": [
+     "Temporal artery thermometer",
+     "Chemical thermometer",
+     "Digital thermometer",
+     "Tympanic thermometer"
+    ],
+    "img": "img/temp_thermometer.jpg",
+    "d": [
+     "Sphygmomanometer",
+     "Spirometer",
+     "Stethoscope",
+     "Electrocardiograph"
+    ],
+    "topic": "a type of thermometer",
+    "from": "Body temperature"
+   },
+   {
+    "q": "Causes of a false low oral reading: ________",
+    "a": [
+     "Incomplete closure of the mouth",
+     "Breathing through the mouth",
+     "Eating cold substances just before measurement"
+    ],
+    "img": "img/temp_oral.jpg",
+    "d": [
+     "Eating warm things just before measurement",
+     "Incomplete shaking of the thermometer",
+     "Oxygen administration",
+     "Recent rectal surgery",
+     "Diarrhea"
+    ],
+    "topic": "a cause of a false low oral reading",
+    "from": "Body temperature"
+   },
+   {
+    "q": "Causes of a false high oral reading: ________",
+    "a": [
+     "Eating warm things just before measurement",
+     "Incomplete shaking of the thermometer"
+    ],
+    "img": "img/temp_oral.jpg",
+    "d": [
+     "Eating cold substances just before measurement",
+     "Breathing through the mouth",
+     "Incomplete closure of the mouth",
+     "Axilla is moist",
+     "Colostomy"
+    ],
+    "topic": "a cause of a false high oral reading",
+    "from": "Body temperature"
+   },
+   {
+    "q": "When you don't take oral temperature: ________",
+    "a": [
+     "Unconscious person",
+     "Surgery or injury of the mouth",
+     "Restless, confused, or disoriented",
+     "Face paralyzed on one side",
+     "Nausea or vomiting",
+     "Mouth breather",
+     "Oxygen administration"
+    ],
+    "img": "img/temp_oral.jpg",
+    "note": "The answer boxes are mixed up in the sheet; this is the correct grouping.",
+    "d": [
+     "Immediately after the patient bathes",
+     "Axilla is moist",
+     "Recent rectal surgery",
+     "Colostomy",
+     "Diarrhea or constipation"
+    ],
+    "topic": "a condition in which you don't take the oral temperature",
+    "from": "Body temperature"
+   }
+  ]
+ },
+ {
   "id": "ecg",
   "name": "ECG",
   "ar": "رسم القلب",
@@ -1708,7 +2516,7 @@ const SECTIONS = [
    }
   ]
  }
-];
+];;
 
 const ZAYTOUNA = [
  {
