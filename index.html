@@ -3,16 +3,17 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Physiology Practical Revision - Part 2</title>
     <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Poppins:wght@500;700;800;900&family=Cairo:wght@600;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css?v=3">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+    <link rel="stylesheet" href="style.css?v=5">
 </head>
 
 <body>
     <div id="app-container">
 
-        <!-- ================= HOME ================= -->
+        <!-- Home Screen -->
         <div id="home-screen" class="screen active">
             <header class="top-nav-bar">
                 <span class="sheet-pill">Practical Revision · Part 2</span>
@@ -30,60 +31,71 @@
             </footer>
         </div>
 
-        <!-- ================= QUIZ ================= -->
+        <!-- Quiz Screen -->
         <div id="quiz-screen" class="screen">
             <header class="quiz-topbar">
-                <button type="button" class="icon-round-btn" onclick="goHome()" title="Exit">
+                <button type="button" class="icon-round-btn exit-btn" onclick="goHome()" title="Exit">
                     <svg viewBox="0 0 24 24"><path fill="currentColor" d="M19 6.41L17.59 5L12 10.59L6.41 5L5 6.41L10.59 12L5 17.59L6.41 19L12 13.41L17.59 19L19 17.59L13.41 12z"/></svg>
                 </button>
                 <div class="progress-outer">
-                    <div id="bar" class="progress-inner"></div>
+                    <div id="bar" class="progress-inner">
+                        <span class="progress-shine"></span>
+                    </div>
                 </div>
-                <button type="button" id="mode-btn" class="icon-round-btn mode-btn-on" onclick="toggleMode()" title="Essay / MCQ">
-                    <svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5s5 2.24 5 5s-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3s3-1.34 3-3s-1.34-3-3-3z"/></svg>
+                <button type="button" id="study-mode-toggle" class="icon-round-btn mode-btn" onclick="toggleStudyMode()" title="Toggle Flashcard/Essay Mode">
+                    <svg viewBox="0 0 24 24" id="mode-icon"><path fill="currentColor" d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5s5 2.24 5 5s-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3s3-1.34 3-3s-1.34-3-3-3z"/></svg>
                 </button>
             </header>
 
             <div class="quiz-scroll-body" id="quiz-body">
                 <div class="meta-strip">
-                    <span id="sec-info" class="round-badge">ECG</span>
-                    <span id="counter" class="counter-badge">1 / 1</span>
-                    <span id="mode-badge" class="mode-state-badge">Essay</span>
+                    <span id="round-info" class="round-badge">Round 1</span>
+                    <span id="counter" class="counter-badge">0 / 0</span>
+                    <span id="mode-badge" class="mode-state-badge">Curtain / Essay Mode</span>
                 </div>
 
                 <div class="question-container">
-                    <div id="q-img-wrapper" class="q-img-box" style="display:none;">
-                        <div id="img-loader" class="img-skeleton"><div class="spinner"></div><span>Loading image...</span></div>
-                        <img id="q-img" class="quiz-img" src="" alt="Sheet figure" style="display:none;">
+                    <!-- Image Wrapper with Spinner for Slow Connections -->
+                    <div id="q-img-wrapper" class="q-img-box" style="display: none;">
+                        <div id="img-loader" class="img-skeleton">
+                            <div class="spinner"></div>
+                            <span>Loading image...</span>
+                        </div>
+                        <img id="q-img" class="quiz-img" src="" alt="Sheet figure" style="display: none;">
                     </div>
+
                     <div id="q-txt" class="question-text">...</div>
                 </div>
 
-                <!-- Essay mode -->
-                <div id="essay-box">
-                    <textarea id="essay-input" class="essay-input" placeholder="Type your answer here, or think it through first..."></textarea>
-                    <button type="button" class="duo-btn duo-btn-primary reveal-btn" onclick="revealAnswer()" id="reveal-btn">
-                        <svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5s5 2.24 5 5s-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3s3-1.34 3-3s-1.34-3-3-3z"/></svg>
-                        <span>Show the answer</span>
-                    </button>
-                </div>
+                <!-- Multiple Choice Container -->
+                <div id="opt-box" class="options-grid"></div>
 
-                <div id="answer-card" class="curtain-container answer-card" style="display:none;">
-                    <div class="answer-inner">
-                        <div class="answer-chip">Answer</div>
-                        <div id="answer-text" class="answer-text"></div>
-                        <div id="answer-note" class="answer-note" style="display:none;"></div>
-                        <div class="grade-row">
-                            <button type="button" class="grade-btn grade-good" onclick="grade(true)">✓ I knew it</button>
-                            <button type="button" class="grade-btn grade-bad" onclick="grade(false)">✗ Review again</button>
+                <!-- Curtain / Essay Flashcard Reveal Container -->
+                <div id="essay-curtain" class="curtain-container" style="display: none;">
+                    <div id="curtain-sheet" class="curtain-cover" onclick="revealCurtain()">
+                        <div class="curtain-handle">
+                            <svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 3a9 9 0 0 0-9 9c0 3.6 2.1 6.7 5.2 8.1l-.7 1.9c-4-1.7-6.5-5.5-6.5-10a11 11 0 1 1 22 0c0 4.5-2.5 8.3-6.5 10l-.7-1.9c3.1-1.4 5.2-4.5 5.2-8.1a9 9 0 0 0-9-9z"/></svg>
+                            <span>Tap to Pull Curtain &amp; Reveal Answer</span>
                         </div>
+                    </div>
+                    <div id="curtain-content" class="curtain-revealed-data">
+                        <div class="answer-chip">Correct Answer</div>
+                        <h3 id="essay-ans-text">...</h3>
+                        <div id="essay-expl-text" class="essay-explanation"></div>
                     </div>
                 </div>
 
-                <!-- MCQ mode -->
-                <div id="opt-box" class="options-grid" style="display:none;"></div>
+                <!-- Explanation Box (MCQ Mode) -->
+                <div id="hint-box" class="duo-hint-card">
+                    <div class="hint-header">
+                        <svg viewBox="0 0 24 24"><path fill="currentColor" d="M9 21c0 .55.45 1 1 1h4c.55 0 1-.45 1-1v-1H9v1zm3-19C8.14 2 5 5.14 5 9c0 2.38 1.19 4.47 3 5.74V17c0 .55.45 1 1 1h6c.55 0 1-.45 1-1v-2.26c1.81-1.27 3-3.36 3-5.74c0-3.86-3.14-7-7-7z"/></svg>
+                        <span>What to remember</span>
+                    </div>
+                    <div id="hint-content" class="hint-body"></div>
+                </div>
             </div>
 
+            <!-- Bottom Navigation Bar: Prev on LEFT, Next on RIGHT -->
             <footer class="quiz-footer">
                 <button type="button" id="prev-btn" class="duo-btn duo-btn-secondary" onclick="goPrev()">
                     <svg viewBox="0 0 24 24"><path fill="currentColor" d="M15.41 7.41L14 6l-6 6l6 6l1.41-1.41L10.83 12z"/></svg>
@@ -96,26 +108,28 @@
             </footer>
         </div>
 
-        <!-- ================= ZAYTOUNA ================= -->
+        <!-- Zaytouna Screen -->
         <div id="zaytouna-screen" class="screen">
             <header class="quiz-topbar">
-                <button type="button" class="icon-round-btn" onclick="closeZaytouna()" title="Close">
+                <button type="button" class="icon-round-btn exit-btn" onclick="closeZaytouna()" title="Close">
                     <svg viewBox="0 0 24 24"><path fill="currentColor" d="M19 6.41L17.59 5L12 10.59L6.41 5L5 6.41L10.59 12L5 17.59L6.41 19L12 13.41L17.59 19L19 17.59L13.41 12z"/></svg>
                 </button>
-                <h2 class="numbers-title">الزيتونة</h2>
+                <h2 class="zaytouna-title">الزيتونة</h2>
             </header>
             <div class="quiz-scroll-body" id="zaytouna-body"></div>
         </div>
 
-        <!-- ================= DONE ================= -->
-        <div id="done-screen" class="screen">
-            <div class="done-box">
-                <div class="done-emoji" id="done-emoji">🎉</div>
-                <h2 id="done-title">Section finished</h2>
-                <p id="done-msg"></p>
-                <div class="done-actions">
-                    <button type="button" class="duo-btn duo-btn-primary" onclick="repeatMistakes()" id="repeat-btn">Review the missed ones</button>
-                    <button type="button" class="duo-btn duo-btn-secondary" onclick="goHome()">Back to sections</button>
+        <!-- Success Modal Dialog -->
+        <div id="win-overlay" class="overlay">
+            <div class="duo-dialog">
+                <div class="confetti-cannon-icon">
+                    <svg viewBox="0 0 24 24"><path fill="#58CC02" d="M12 2L1 21h22L12 2zm0 3.99L19.53 19H4.47L12 5.99zM11 10v4h2v-4h-2zm0 6v2h2v-2h-2z"/></svg>
+                </div>
+                <h2 id="win-title">Practice Mastered!</h2>
+                <p id="win-msg">You've covered every question in this section.</p>
+                <div class="dialog-actions">
+                    <button type="button" class="duo-btn duo-btn-secondary" id="win-review-btn" style="display:none;" onclick="reviewMissed()">Review the missed ones</button>
+                    <button type="button" class="duo-btn duo-btn-primary" style="width: 100%;" onclick="closeWinOverlay()">Back to Menu</button>
                 </div>
             </div>
         </div>
@@ -123,8 +137,8 @@
 
     <button type="button" id="zaytouna-btn" onclick="openZaytouna()" title="الزيتونة"><svg viewBox="0 0 24 24" width="16" height="16" style="flex:0 0 auto"><path fill="currentColor" d="M17 3c-6 0-11 4-11 10 0 1.6.4 3 1 4.3C4.8 18.4 3 20.7 3 20.7l1.4 1.3S6.2 19.6 8.3 18.4c1.3.7 2.9 1.1 4.7 1.1 6 0 8-5.5 8-11V3h-4z"/></svg><span>الزيتونة</span></button>
 
-    <script src="data.js?v=3"></script>
-    <script src="app.js?v=3"></script>
+    <script src="data.js?v=4"></script>
+    <script src="app.js?v=4"></script>
 </body>
 
 </html>

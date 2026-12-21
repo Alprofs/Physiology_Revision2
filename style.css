@@ -265,7 +265,7 @@ body {
     width: 100%;
     max-width: 720px;
     margin: 0 auto;
-    padding: 16px 20px 4px 20px;
+    padding: 16px 20px 10px 20px;
     display: flex;
     align-items: center;
     gap: 14px;
@@ -310,12 +310,21 @@ body {
 
 .progress-inner {
     width: 0%;
-    min-width: 0;
     height: 100%;
     background: var(--duo-green);
     border-radius: 999px;
     position: relative;
     transition: width 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.progress-shine {
+    position: absolute;
+    top: 3px;
+    left: 8px;
+    right: 8px;
+    height: 4px;
+    background: rgba(255, 255, 255, 0.45);
+    border-radius: 999px;
 }
 
 /* ==========================================================================
@@ -337,9 +346,6 @@ body {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 8px 10px;
-    margin-top: 4px;
     margin-bottom: 14px;
 }
 
@@ -348,29 +354,16 @@ body {
     font-weight: 800;
     padding: 5px 12px;
     border-radius: 12px;
-    white-space: nowrap;
-    flex: 0 0 auto;
 }
 
 .round-badge {
     background: #EAF8FF;
     color: var(--duo-blue-dark);
-    max-width: 100%;
-    overflow: hidden;
-    text-overflow: ellipsis;
 }
 
-/* question counter: kept clear of the progress bar, high contrast so it stays readable */
 .counter-badge {
-    background: #FFF3C4;
-    color: #6B4E00;
-    font-size: 15px;
-    font-weight: 800;
-    letter-spacing: 0.6px;
-    font-variant-numeric: tabular-nums;
-    padding: 6px 14px;
-    border: 2px solid #F5DE8A;
-    border-radius: 14px;
+    background: #FFF8E5;
+    color: var(--duo-yellow-dark);
 }
 
 .mode-state-badge {
@@ -801,7 +794,11 @@ body {
     z-index: 1000;
 }
 
-/* ===================== Physiology revision additions ===================== */
+/* ==========================================================================
+   Physiology revision additions — same tokens, same Duolingo depth style
+   ========================================================================== */
+
+/* section card: question count line */
 .q-count {
     display: inline-block;
     margin-top: 6px;
@@ -811,10 +808,13 @@ body {
     color: #9B9B9B;
     text-transform: uppercase;
 }
+
+/* section colour bubbles */
 .duo-card-red .card-icon-bubble { background-color: #FFE9E9; color: var(--duo-red-dark); }
 .duo-card-yellow .card-icon-bubble { background-color: #FFF7DB; color: var(--duo-yellow-dark); }
 .duo-card-purple .card-icon-bubble { background-color: #F1E9FF; color: #7C3AED; }
 
+/* the blank in the sheet's sentence */
 .blank {
     display: inline-block;
     min-width: 90px;
@@ -824,141 +824,115 @@ body {
     vertical-align: baseline;
 }
 
-.essay-input {
-    width: 100%;
-    min-height: 92px;
-    padding: 14px 16px;
-    border: 2.5px solid var(--border-color);
-    border-bottom: 5px solid var(--border-depth);
-    border-radius: 18px;
-    font-family: 'Poppins', sans-serif;
-    font-size: 15px;
-    font-weight: 600;
-    color: var(--text-dark);
-    background: #FFFFFF;
-    resize: vertical;
-    outline: none;
-    margin-bottom: 12px;
+/* a choice you tapped in essay mode (no grading there) */
+.option-btn.picked {
+    background: #EAF8FF;
+    border-color: var(--duo-blue);
+    border-bottom-color: var(--duo-blue-dark);
+    color: var(--duo-blue-dark);
 }
-.essay-input:focus { border-color: var(--duo-blue); }
 
-.reveal-btn { width: 100%; max-width: 100%; margin-bottom: 8px; }
-
-.answer-card { display: block; }
-.answer-inner { padding: 18px 20px; }
-.answer-text { font-size: 17px; font-weight: 800; color: var(--text-dark); line-height: 1.5; }
-.ans-line { color: var(--correct-text); }
-.ans-list { margin: 0; padding-left: 20px; }
-.ans-list li { font-size: 16px; font-weight: 700; color: #2B2B2B; line-height: 1.6; margin-bottom: 2px; }
-.answer-note {
-    margin-top: 10px;
-    padding: 10px 12px;
-    background: #FFF9E6;
-    border: 2px solid var(--duo-yellow);
-    border-radius: 12px;
-    font-size: 13px;
+/* answer list inside the curtain */
+.ans-list {
+    margin: 0;
+    padding-left: 22px;
+}
+.ans-list li {
+    font-size: 16px;
     font-weight: 700;
-    color: #7A5B00;
-    line-height: 1.45;
-}
-.grade-row { display: flex; gap: 10px; margin-top: 16px; }
-.grade-btn {
-    flex: 1;
-    padding: 12px 10px;
-    border-radius: 14px;
-    border: none;
-    font-size: 14px;
-    font-weight: 900;
-    cursor: pointer;
-}
-.grade-good { background: var(--correct-bg); color: var(--correct-text); border-bottom: 4px solid var(--duo-green); }
-.grade-bad { background: var(--wrong-bg); color: var(--wrong-text); border-bottom: 4px solid var(--duo-red); }
-.grade-btn:active { transform: translateY(2px); border-bottom-width: 2px; }
-
-.options-grid { display: flex; flex-direction: column; gap: 12px; }
-
-.numbers-title { font-size: 18px; font-weight: 900; color: var(--text-dark); margin: 0 auto; }
-.num-card {
-    background: #FFFFFF;
-    border: 3px solid var(--border-color);
-    border-bottom: 6px solid var(--border-depth);
-    border-radius: 20px;
-    padding: 16px 18px;
-    margin-bottom: 16px;
-}
-.num-card h3 { font-size: 16px; font-weight: 900; color: var(--duo-blue-dark); margin-bottom: 10px; }
-.num-card table { width: 100%; border-collapse: collapse; }
-.num-card td { padding: 7px 4px; font-size: 14px; font-weight: 600; color: #555; border-bottom: 1px dashed #EAEAEA; vertical-align: top; }
-.num-card td:first-child { width: 58%; }
-.num-card td:last-child { text-align: right; color: var(--text-dark); white-space: normal; }
-
-#done-screen { padding: 40px 20px; align-items: center; justify-content: center; }
-.done-box {
-    width: 100%; max-width: 420px; background: #FFFFFF; border-radius: 26px;
-    border: 3px solid var(--border-color); border-bottom: 8px solid var(--border-depth);
-    padding: 30px 22px; text-align: center;
-}
-.done-emoji { font-size: 44px; }
-.done-box h2 { font-size: 24px; font-weight: 900; margin: 8px 0; color: var(--text-dark); }
-.done-box p { font-size: 15px; font-weight: 600; color: var(--text-muted); line-height: 1.6; margin-bottom: 22px; }
-.done-actions { display: flex; flex-direction: column; gap: 10px; }
-.done-actions .duo-btn { max-width: 100%; }
-
-/* ===================== edits round 2 ===================== */
-/* eye button green while Essay mode is on */
-.mode-btn-on {
-    color: var(--duo-green-dark) !important;
-    border-color: var(--duo-green) !important;
-    background: #F1FFE4 !important;
+    color: var(--text-dark);
+    line-height: 1.6;
+    margin-bottom: 4px;
 }
 
-/* floating الزيتونة button (translate-button style) */
+/* dialog with two buttons */
+.dialog-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+    margin-top: 16px;
+}
+
+/* ---------------- zaytouna ---------------- */
 #zaytouna-btn {
     position: fixed;
-    right: 14px;
-    bottom: 92px;
-    z-index: 300;
+    right: 16px;
+    bottom: 96px;
+    z-index: 1200;
     display: flex;
     align-items: center;
-    gap: 6px;
-    padding: 11px 16px;
+    gap: 7px;
+    padding: 9px 15px;
+    background: var(--card-surface);
+    border: 2.5px solid var(--duo-green);
+    border-bottom: 5px solid var(--duo-green-dark);
     border-radius: 999px;
-    border: 2px solid var(--duo-green);
-    border-bottom: 4px solid var(--duo-green-dark);
-    background: #FFFFFF;
     color: var(--duo-green-dark);
     font-family: 'Cairo', 'Poppins', sans-serif;
     font-size: 14px;
     font-weight: 800;
     cursor: pointer;
-    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.10);
 }
-#zaytouna-btn:active { transform: translateY(2px); border-bottom-width: 2px; }
+#zaytouna-btn:active {
+    transform: translateY(3px);
+    border-bottom-width: 2px;
+}
 
-/* زيتونة panel */
-.numbers-title { font-family: 'Cairo', 'Poppins', sans-serif; }
+.zaytouna-title {
+    font-family: 'Cairo', 'Poppins', sans-serif;
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--text-dark);
+    flex-grow: 1;
+    text-align: center;
+    padding-right: 44px;
+}
+
 .z-card {
-    background: #FFFFFF;
+    background: var(--card-surface);
     border: 3px solid var(--border-color);
     border-bottom: 6px solid var(--border-depth);
-    border-radius: 20px;
-    padding: 16px 18px 12px 18px;
+    border-radius: 22px;
+    padding: 16px 18px;
     margin-bottom: 14px;
 }
 .z-card h3 {
-    font-size: 17px;
+    font-size: 16px;
     font-weight: 900;
-    color: var(--duo-green-dark);
-    margin-bottom: 8px;
-    font-family: 'Cairo', 'Poppins', sans-serif;
+    color: var(--duo-blue-dark);
+    margin-bottom: 10px;
 }
-.z-card .z-ar { font-size: 14px; color: #9B9B9B; font-weight: 700; margin-left: 6px; }
-.z-card ul { margin: 0; padding-left: 18px; }
-.z-card li { font-size: 14.5px; font-weight: 600; color: #444; line-height: 1.6; margin-bottom: 6px; }
-.z-card li b { color: var(--text-dark); }
-.z-traps { border-color: #FFE0A3; border-bottom-color: var(--duo-yellow-dark); background: #FFFDF5; }
+.z-card .z-ar {
+    font-family: 'Cairo', 'Poppins', sans-serif;
+    color: var(--text-muted);
+    font-weight: 800;
+    margin-left: 6px;
+}
+.z-card ul {
+    margin: 0;
+    padding-left: 20px;
+}
+.z-card li {
+    font-size: 14.5px;
+    font-weight: 600;
+    color: var(--text-dark);
+    line-height: 1.6;
+    margin-bottom: 6px;
+}
+.z-traps {
+    border-color: #FFE0A3;
+    border-bottom-color: var(--duo-yellow-dark);
+    background: #FFFDF5;
+}
 .z-traps h3 { color: var(--duo-yellow-dark); }
 
-#zaytouna-btn { bottom: 80px; right: 12px; padding: 9px 13px; font-size: 13px; gap: 5px; }
+@media (max-width: 599px) {
+    #zaytouna-btn { bottom: 92px; right: 12px; padding: 8px 13px; font-size: 13px; }
+}
+
+/* keep the three meta badges on one line at phone width */
+.round-badge, .counter-badge, .mode-state-badge { white-space: nowrap; }
+
+/* the leaf button has no job while the panel itself is open */
 body[data-screen="zaytouna-screen"] #zaytouna-btn { display: none; }
-.quiz-scroll-body { padding-bottom: 200px !important; }

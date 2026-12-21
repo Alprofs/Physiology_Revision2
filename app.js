@@ -1,19 +1,23 @@
-/* ============ state ============ */
-let queue = [];
-let idx = 0;
-let mode = 'essay';        // essay is the default
-let sub = 0;               // step inside a question (MCQ mode)
-let subList = [];          // MCQ steps for the current question
-let revealed = false;
-let answered = false;
-let missed = [];
+/* ==========================================================================
+   Physiology Practical Revision · Part 2
+   Same flow as the Cogno sheet app: Curtain/Essay mode is the default and the
+   answer choices stay on screen in it; the eye button switches to MCQ grading.
+   ========================================================================== */
+
+let queue = [];              // questions of the current run
+let idx = 0;                 // position in the queue
+let sub = 0;                 // step inside a list-answer question (MCQ)
+let steps = [];              // MCQ steps of the current question
+let isEssayMode = true;      // Curtain / Essay mode is ON by default
 let runTitle = '';
-let correctCount = 0;
 let currentSectionId = null;
+let missed = [];
+let correctCount = 0;
 let lastScreen = 'home-screen';
+
 const LS_KEY = 'physio_rev2_progress_v2';
 
-/* ============ helpers ============ */
+/* ---------------- helpers ---------------- */
 function esc(s) {
     return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 }
@@ -25,6 +29,10 @@ function shuffle(a) {
     }
     return arr;
 }
+function loadProgress() { try { return JSON.parse(localStorage.getItem(LS_KEY) || '{}'); } catch (e) { return {}; } }
+function saveProgress(o) { try { localStorage.setItem(LS_KEY, JSON.stringify(o)); } catch (e) {} }
+function sectionOf(id) { return SECTIONS.find(s => s.id === id); }
+
 function uniqueAll() {
     const seen = new Set();
     const out = [];
@@ -38,11 +46,8 @@ function uniqueAll() {
     return out;
 }
 function totalQuestions() { return uniqueAll().length; }
-function loadProgress() { try { return JSON.parse(localStorage.getItem(LS_KEY) || '{}'); } catch (e) { return {}; } }
-function saveProgress(o) { try { localStorage.setItem(LS_KEY, JSON.stringify(o)); } catch (e) {} }
-function sectionOf(id) { return SECTIONS.find(s => s.id === id); }
 
-/* ============ home ============ */
+/* ---------------- home ---------------- */
 function renderHome() {
     const grid = document.getElementById('sections-grid');
     const prog = loadProgress();
@@ -80,88 +85,110 @@ function renderHome() {
     grid.innerHTML = html;
 }
 
-/* ============ start ============ */
-function buildQueue(list, title, sectionId) {
-    queue = list.map((q, i) => Object.assign({}, q, { key: (sectionId || 'all') + ':' + i }));
-    idx = 0; sub = 0; missed = []; correctCount = 0; runTitle = title; currentSectionId = sectionId;
-    showScreen('quiz-screen');
-    renderQuestion();
-}
-function startSection(id) {
-    const sec = sectionOf(id);
-    if (!sec) return;
-    buildQueue(sec.questions, sec.name, sec.id);
-}
-function startAll() {
-    buildQueue(shuffle(uniqueAll()), 'Mixed exam', null);
-}
-
-/* ============ MCQ steps ============ */
-function pickDistractors(q, n) {
-    let pool = (q.d || []).filter(t => t !== String(q.a));
-    pool = Array.from(new Set(pool));
-    if (pool.length < n) {
-        const sec = sectionOf(currentSectionId || '');
-        const source = sec ? sec.questions : queue;
+/* ---------------- start a run ---------------- */
+function pickDistractors(q, n, pool) {
+    let opts = (q.d || []).filter(t => t !== String(q.a));
+    opts = Array.from(new Set(opts));
+    if (opts.length < n && pool) {
         const isNum = /\d/.test(String(q.a));
-        const extra = source
+        const extra = pool
             .filter(o => !Array.isArray(o.a))
             .map(o => String(o.a))
             .filter(t => t !== String(q.a) && (/\d/.test(t) === isNum));
-        pool = Array.from(new Set(pool.concat(extra)));
+        opts = Array.from(new Set(opts.concat(extra)));
     }
-    return shuffle(pool).slice(0, n);
+    return shuffle(opts).slice(0, n);
 }
 
-function buildSteps(q) {
+function mcqStepsFor(q, pool) {
     if (Array.isArray(q.a) && q.topic) {
-        const steps = q.a.map(item => {
-            const opts = shuffle([item].concat(pickDistractors(q, 3)));
+        const built = q.a.map(item => {
+            const opts = shuffle([item].concat(pickDistractors(q, 3, pool)));
             return { stem: 'Which of the following is ' + q.topic + '?', opts: opts, ans: item, img: q.img };
         });
         if (q.a.length >= 3 && q.d && q.d.length) {
             const wrong = q.d[0];
             const opts = shuffle([q.a[0], q.a[1], q.a[2], wrong]);
-            steps.push({ stem: 'Which of the following is NOT ' + q.topic + '?', opts: opts, ans: wrong, img: q.img });
+            built.push({ stem: 'Which of the following is NOT ' + q.topic + '?', opts: opts, ans: wrong, img: q.img });
         }
-        return steps;
+        return built;
     }
     if (Array.isArray(q.a)) return [];
-    const opts = shuffle([String(q.a)].concat(pickDistractors(q, 3)));
-    return [{ stem: q.q, opts: opts, ans: String(q.a), img: q.img }];
+    return [{ stem: q.q, opts: shuffle([String(q.a)].concat(pickDistractors(q, 3, pool))), ans: String(q.a), img: q.img }];
 }
 
-/* ============ render ============ */
-function setModeUI() {
+function buildQueue(list, title, sectionId) {
+    const pool = sectionId ? (sectionOf(sectionId) || { questions: list }).questions : list;
+    queue = list.map(q => {
+        const item = Object.assign({}, q);
+        item.mcq = mcqStepsFor(q, pool);
+        item.essayOpts = (typeof q.a === 'string')
+            ? shuffle([String(q.a)].concat(pickDistractors(q, 3, pool)))
+            : null;
+        item.pick = null;
+        item.done = false;
+        item.wrong = false;
+        return item;
+    });
+    idx = 0; sub = 0; steps = []; missed = []; correctCount = 0;
+    runTitle = title; currentSectionId = sectionId;
+    showScreen('quiz-screen');
+    renderQuestion();
+}
+
+function startSection(id) {
+    const sec = sectionOf(id);
+    if (!sec) return;
+    buildQueue(sec.questions, sec.name, sec.id);
+}
+
+function startAll() {
+    buildQueue(shuffle(uniqueAll()), 'Mixed exam', null);
+}
+
+/* ---------------- mode ---------------- */
+function applyModeUI() {
     const badge = document.getElementById('mode-badge');
-    const btn = document.getElementById('mode-btn');
-    badge.innerText = mode === 'essay' ? 'Essay' : 'MCQ';
-    btn.classList.toggle('mode-btn-on', mode === 'essay');
+    const btn = document.getElementById('study-mode-toggle');
+    if (badge) {
+        badge.innerText = isEssayMode ? 'Curtain / Essay' : 'MCQ Mode';
+        badge.style.background = isEssayMode ? '#E6F9D5' : '#F0F0F0';
+        badge.style.color = isEssayMode ? '#46A302' : '#666';
+    }
+    if (btn) {
+        btn.style.color = isEssayMode ? '#58CC02' : '#777';
+        btn.style.borderColor = isEssayMode ? '#58CC02' : 'var(--border-color)';
+    }
 }
 
+function toggleStudyMode() {
+    isEssayMode = !isEssayMode;
+    sub = 0;
+    applyModeUI();
+    renderQuestion();
+}
+
+/* ---------------- render ---------------- */
 function renderQuestion() {
     const q = queue[idx];
     if (!q) return;
-    revealed = false;
-    answered = false;
+
+    document.getElementById('bar').style.width = ((idx + 1) / queue.length * 100) + '%';
+    document.getElementById('round-info').innerText = runTitle;
+    applyModeUI();
+
+    steps = (!isEssayMode) ? (q.mcq || []) : [];
+    if (!isEssayMode && steps.length === 0) { isEssayMode = true; applyModeUI(); }
+    const step = (!isEssayMode) ? steps[sub] : null;
 
     const counterEl = document.getElementById('counter');
-    document.getElementById('bar').style.width = ((idx + 1) / queue.length * 100) + '%';
-    setModeUI();
-    document.getElementById('sec-info').innerText = q.secName ? (q.secName + ' · ' + runTitle) : runTitle;
-
-    subList = (mode === 'mcq') ? buildSteps(q) : [];
-    if (mode === 'mcq' && subList.length === 0) {
-        mode = 'essay';
-        setModeUI();
-    }
-    const step = (mode === 'mcq') ? subList[sub] : null;
-
-    counterEl.innerText = (idx + 1) + ' / ' + queue.length + ((mode === 'mcq' && subList.length > 1) ? (' · ' + (sub + 1) + '/' + subList.length) : '');
+    counterEl.innerText = (idx + 1) + ' / ' + queue.length +
+        ((!isEssayMode && steps.length > 1) ? (' · ' + (sub + 1) + '/' + steps.length) : '');
 
     const stemRaw = step ? step.stem : q.q;
     document.getElementById('q-txt').innerHTML = esc(stemRaw).replace(/_{3,}/g, '<span class="blank">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>');
 
+    /* image */
     const imgSrc = step ? step.img : q.img;
     const wrap = document.getElementById('q-img-wrapper');
     const img = document.getElementById('q-img');
@@ -174,6 +201,7 @@ function renderQuestion() {
             img.style.display = 'none';
             img.classList.remove('loaded');
             loader.style.display = 'flex';
+            loader.innerHTML = '<div class="spinner"></div><span>Loading image...</span>';
             img.setAttribute('data-src', imgSrc);
             const pre = new Image();
             pre.onload = () => { img.src = imgSrc; img.style.display = 'block'; loader.style.display = 'none'; setTimeout(() => img.classList.add('loaded'), 20); };
@@ -184,81 +212,114 @@ function renderQuestion() {
         wrap.style.display = 'none';
         img.removeAttribute('data-src');
         img.src = '';
+        img.style.display = 'none';
     }
 
-    document.getElementById('answer-card').style.display = 'none';
-    document.getElementById('essay-box').style.display = 'none';
-    document.getElementById('opt-box').style.display = 'none';
-    document.getElementById('essay-input').value = '';
-    document.getElementById('essay-input').style.display = 'block';
-    document.getElementById('reveal-btn').style.display = 'flex';
+    /* options / curtain / hint */
+    const optBox = document.getElementById('opt-box');
+    const curtainBox = document.getElementById('essay-curtain');
+    const hintBox = document.getElementById('hint-box');
+    const hintContent = document.getElementById('hint-content');
 
-    if (mode === 'mcq' && step) {
-        renderMCQ(step);
+    if (isEssayMode) {
+        /* the reveal sits right under the question; the choices follow it */
+        document.getElementById('quiz-body').insertBefore(curtainBox, optBox);
+        curtainBox.style.display = 'block';
+        hintBox.style.display = 'none';
+        document.getElementById('curtain-sheet').style.display = 'flex';
+        document.getElementById('curtain-content').style.display = 'none';
+
+        const ansEl = document.getElementById('essay-ans-text');
+        if (Array.isArray(q.a)) {
+            ansEl.innerHTML = '<ul class="ans-list">' + q.a.map(x => '<li>' + esc(x) + '</li>').join('') + '</ul>';
+        } else {
+            ansEl.innerHTML = esc(q.a);
+        }
+        const explEl = document.getElementById('essay-expl-text');
+        explEl.innerHTML = q.note ? ('⚠️ ' + esc(q.note)) : '';
+        explEl.style.display = q.note ? 'block' : 'none';
+
+        /* choices stay visible in essay mode */
+        optBox.innerHTML = '';
+        if (q.essayOpts) {
+            optBox.style.display = 'grid';
+            q.essayOpts.forEach(opt => {
+                const b = document.createElement('button');
+                b.type = 'button';
+                b.className = 'option-btn' + (q.pick === opt ? ' picked' : '');
+                b.innerText = opt;
+                b.onclick = () => { q.pick = (q.pick === opt) ? null : opt; renderQuestion(); };
+                optBox.appendChild(b);
+            });
+        } else {
+            optBox.style.display = 'none';
+        }
     } else {
-        document.getElementById('essay-box').style.display = 'block';
+        document.getElementById('quiz-body').insertBefore(curtainBox, document.getElementById('hint-box'));
+        curtainBox.style.display = 'none';
+        optBox.style.display = 'grid';
+        optBox.innerHTML = '';
+        step.opts.forEach(o => {
+            const b = document.createElement('button');
+            b.type = 'button';
+            b.className = 'option-btn';
+            b.innerText = o;
+            if (q.done) {
+                b.disabled = true;
+                if (o === step.ans) b.classList.add('correct');
+                else if (o === q.pick) b.classList.add('wrong');
+            } else {
+                b.onclick = () => selectOption(o, step);
+            }
+            optBox.appendChild(b);
+        });
+        if (q.done && q.note) {
+            hintContent.innerHTML = '⚠️ ' + esc(q.note);
+            hintBox.style.display = 'block';
+        } else {
+            hintBox.style.display = 'none';
+        }
     }
+
+    /* footer */
+    const prevBtn = document.getElementById('prev-btn');
+    const nextBtn = document.getElementById('next-btn');
+    const nextLabel = document.getElementById('next-label');
+    prevBtn.disabled = (idx === 0 && sub === 0);
+    if (isEssayMode) {
+        nextBtn.disabled = false;
+        nextLabel.innerText = (idx === queue.length - 1) ? 'Finish' : 'Next';
+    } else {
+        nextBtn.disabled = !q.done;
+        nextLabel.innerText = (idx === queue.length - 1 && sub === steps.length - 1) ? 'Finish Round' : 'Next';
+    }
+
     document.getElementById('quiz-body').scrollTop = 0;
 }
 
-function renderMCQ(step) {
-    const box = document.getElementById('opt-box');
-    box.style.display = 'flex';
-    box.innerHTML = '';
-    step.opts.forEach(o => {
-        const b = document.createElement('button');
-        b.type = 'button';
-        b.className = 'option-btn';
-        b.innerText = o;
-        b.onclick = () => {
-            if (answered) return;
-            answered = true;
-            const ok = (o === step.ans);
-            if (ok) { b.classList.add('correct'); correctCount++; }
-            else {
-                b.classList.add('wrong');
-                Array.from(box.children).forEach(c => { if (c.innerText === step.ans) c.classList.add('correct'); });
-                missed.push(queue[idx]);
-            }
-        };
-        box.appendChild(b);
-    });
+function revealCurtain() {
+    document.getElementById('curtain-sheet').style.display = 'none';
+    document.getElementById('curtain-content').style.display = 'block';
 }
 
-function revealAnswer() {
-    if (revealed) return;
-    revealed = true;
+function selectOption(opt, step) {
     const q = queue[idx];
-    const card = document.getElementById('answer-card');
-    card.style.display = 'block';
-    const at = document.getElementById('answer-text');
-    if (Array.isArray(q.a)) {
-        at.innerHTML = '<ul class="ans-list">' + q.a.map(x => '<li>' + esc(x) + '</li>').join('') + '</ul>';
-    } else {
-        at.innerHTML = '<div class="ans-line">' + esc(q.a) + '</div>';
-    }
-    const noteEl = document.getElementById('answer-note');
-    if (q.note) { noteEl.style.display = 'block'; noteEl.innerHTML = '⚠️ ' + esc(q.note); }
-    else { noteEl.style.display = 'none'; }
-    document.getElementById('essay-input').style.display = 'none';
-    document.getElementById('reveal-btn').style.display = 'none';
-    card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    if (q.done) return;
+    q.pick = opt;
+    q.done = true;
+    if (opt === step.ans) { correctCount++; }
+    else { q.wrong = true; if (missed.indexOf(q) === -1) missed.push(q); }
+    renderQuestion();
 }
 
-function grade(ok) {
-    if (ok) correctCount++;
-    else if (!missed.includes(queue[idx])) missed.push(queue[idx]);
-    goNext();
-}
-
-/* ============ navigation ============ */
+/* ---------------- navigation ---------------- */
 function goNext() {
-    if (mode === 'mcq' && subList.length && sub < subList.length - 1) { sub++; renderQuestion(); return; }
+    if (!isEssayMode && sub < steps.length - 1) { sub++; renderQuestion(); return; }
     if (idx < queue.length - 1) { idx++; sub = 0; renderQuestion(); }
     else finishRun();
 }
 function goPrev() {
-    if (mode === 'mcq' && sub > 0) { sub--; renderQuestion(); return; }
+    if (sub > 0) { sub--; renderQuestion(); return; }
     if (idx > 0) { idx--; sub = 0; renderQuestion(); }
 }
 
@@ -270,35 +331,50 @@ function finishRun() {
         prog[currentSectionId] = { done: total, score: pct };
         saveProgress(prog);
     }
-    document.getElementById('done-emoji').innerText = pct >= 80 ? '🎉' : (pct >= 50 ? '💪' : '📚');
-    document.getElementById('done-title').innerText = pct >= 80 ? 'Strong pass' : 'Keep going';
-    document.getElementById('done-msg').innerHTML = 'You got <b>' + correctCount + '</b> of <b>' + total + '</b> (' + pct + '%).' +
-        (missed.length ? '<br>' + missed.length + ' question(s) to review again.' : '<br>Nothing left behind. 👌');
-    document.getElementById('repeat-btn').style.display = missed.length ? 'flex' : 'none';
-    showScreen('done-screen');
+    const title = document.getElementById('win-title');
+    const msg = document.getElementById('win-msg');
+    const reviewBtn = document.getElementById('win-review-btn');
+    if (isEssayMode) {
+        title.innerText = 'Section reviewed!';
+        msg.innerText = "You've pulled every curtain in this section.";
+        reviewBtn.style.display = 'none';
+    } else {
+        title.innerText = pct >= 80 ? 'Practice Mastered!' : 'Keep going';
+        msg.innerText = 'You got ' + correctCount + ' of ' + total + ' (' + pct + '%)' +
+            (missed.length ? ' · ' + missed.length + ' question(s) to review again.' : '.');
+        reviewBtn.style.display = missed.length ? 'flex' : 'none';
+    }
+    document.getElementById('win-overlay').style.display = 'flex';
+    confettiEffect();
 }
 
-function repeatMistakes() {
+function reviewMissed() {
     const list = missed.slice();
     if (!list.length) return;
+    document.getElementById('win-overlay').style.display = 'none';
     buildQueue(list, runTitle + ' · missed', currentSectionId);
 }
 
-function toggleMode() {
-    mode = (mode === 'essay') ? 'mcq' : 'essay';
-    sub = 0;
-    renderQuestion();
+function closeWinOverlay() {
+    document.getElementById('win-overlay').style.display = 'none';
+    goHome();
 }
 
-/* ============ zaytouna ============ */
+function confettiEffect() {
+    if (typeof confetti === 'function') {
+        confetti({ particleCount: 180, spread: 90, origin: { y: 0.6 } });
+    }
+}
+
+/* ---------------- zaytouna ---------------- */
 function openZaytouna() {
     const body = document.getElementById('zaytouna-body');
     let html = '';
     ZAYTOUNA.forEach(g => {
-        html += `<div class="z-card"><h3>${esc(g.sec)} <span class="z-ar">${esc(g.ar)}</span></h3><ul>` +
+        html += '<div class="z-card"><h3>' + esc(g.sec) + ' <span class="z-ar">' + esc(g.ar) + '</span></h3><ul>' +
             g.points.map(p => '<li>' + p + '</li>').join('') + '</ul></div>';
     });
-    html += `<div class="z-card z-traps"><h3>غلطات في الشيت</h3><ul>` + TRAPS.map(t => '<li>' + t + '</li>').join('') + '</ul></div>';
+    html += '<div class="z-card z-traps"><h3>غلطات في الشيت</h3><ul>' + TRAPS.map(t => '<li>' + t + '</li>').join('') + '</ul></div>';
     body.innerHTML = html;
     showScreen('zaytouna-screen');
 }
@@ -306,7 +382,7 @@ function closeZaytouna() {
     showScreen(lastScreen === 'quiz-screen' ? 'quiz-screen' : 'home-screen');
 }
 
-/* ============ screens ============ */
+/* ---------------- screens ---------------- */
 function showScreen(id) {
     if (id !== 'zaytouna-screen') lastScreen = id;
     document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
@@ -319,6 +395,7 @@ function goHome() {
     document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
     document.getElementById('home-screen').classList.add('active');
     document.body.setAttribute('data-screen', 'home-screen');
+    document.getElementById('win-overlay').style.display = 'none';
     lastScreen = 'home-screen';
     renderHome();
     history.pushState({ screen: 'home-screen' }, '', '#home-screen');
@@ -327,14 +404,16 @@ window.addEventListener('popstate', (e) => {
     const id = (e.state && e.state.screen) || 'home-screen';
     document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
     const el = document.getElementById(id);
-    if (el) el.classList.add('active'); else document.getElementById('home-screen').classList.add('active');
+    if (el) el.classList.add('active');
+    else document.getElementById('home-screen').classList.add('active');
 });
 
 function triggerCamouflageFlash() {
     const el = document.querySelector('.author-name');
     if (!el) return;
+    el.classList.remove('flash-triggered');
+    void el.offsetWidth;
     el.classList.add('flash-triggered');
-    setTimeout(() => el.classList.remove('flash-triggered'), 1100);
 }
 
 document.addEventListener('keydown', (e) => {
